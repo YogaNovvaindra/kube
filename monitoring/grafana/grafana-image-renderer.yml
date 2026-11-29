@@ -35,6 +35,10 @@ spec:
               value: "60s"
             - name: BROWSER_FLAGS
               value: "--disable-dev-shm-usage"
+            - name: TRACING_ENDPOINT
+              value: "grpc://tempo.monitoring.svc.cluster.local:4317"
+            - name: TRACING_INSECURE
+              value: "true"
 ---
 apiVersion: v1
 kind: Service
