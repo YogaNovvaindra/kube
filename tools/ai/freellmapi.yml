@@ -31,7 +31,7 @@ spec:
     spec:
       containers:
       - name: freellmapi
-        image: ghcr.io/tashfeenahmed/freellmapi:v0.16.53
+        image: ghcr.io/tashfeenahmed/freellmapi:v0.16.54
         imagePullPolicy: IfNotPresent
         resources:
           requests:
