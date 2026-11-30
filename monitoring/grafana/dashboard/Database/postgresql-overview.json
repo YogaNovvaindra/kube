@@ -408,6 +408,9 @@
             "spec": {
               "fieldConfig": {
                 "defaults": {
+                  "color": {
+                    "mode": "continuous-GrYlRd"
+                  },
                   "custom": {
                     "align": "auto",
                     "cellOptions": {
@@ -419,11 +422,15 @@
                     "inspect": false
                   },
                   "thresholds": {
-                    "mode": "absolute",
+                    "mode": "percentage",
                     "steps": [
                       {
                         "color": "green",
                         "value": 0
+                      },
+                      {
+                        "color": "#EAB839",
+                        "value": 50
                       },
                       {
                         "color": "red",
