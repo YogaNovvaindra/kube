@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
       - name: bentopdf
-        image: bentopdfteam/bentopdf:v2.8.12
+        image: reg.ygnv.my.id/docker/bentopdfteam/bentopdf:v2.8.12
         imagePullPolicy: IfNotPresent
         resources:
           requests:
