@@ -76,7 +76,7 @@ metadata:
     app: syncthing
   annotations:
     metallb.io/address-pool: "main-pool"
-    # metallb.io/allow-shared-ip: "traefik"
+    metallb.io/allow-shared-ip: "services"
 spec:
   type: LoadBalancer
   loadBalancerIP: 10.1.1.54

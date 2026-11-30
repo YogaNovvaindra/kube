@@ -1,0 +1,157 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: alloy-syslog-config
+  namespace: monitoring
+data:
+  config.alloy: |
+    // ─── Syslog receivers ───────────────────────────────────────────────────────
+
+    loki.source.syslog "mikrotik" {
+      listener {
+        address  = "0.0.0.0:5140"
+        protocol = "udp"
+        idle_timeout = "30s"
+        label_structured_data = true
+        use_rfc5424_message = true
+        labels = {
+          job      = "mikrotik_syslog",
+          cluster  = "network_cluster",
+          platform = "mikrotik",
+        }
+      }
+      forward_to = [loki.process.mikrotik.receiver]
+    }
+
+    loki.source.syslog "ubiquiti" {
+      listener {
+        address  = "0.0.0.0:5141"
+        protocol = "udp"
+        idle_timeout = "30s"
+        label_structured_data = true
+        use_rfc5424_message = true
+        labels = {
+          job      = "ubiquiti_syslog",
+          cluster  = "network_cluster",
+          platform = "ubiquiti",
+        }
+      }
+      forward_to = [loki.process.ubiquiti.receiver]
+    }
+
+    // ─── Processing pipelines ────────────────────────────────────────────────────
+
+    loki.process "mikrotik" {
+      // Promote the syslog hostname field to an `instance` label so it matches
+      // the convention used by the mktxp / ubiquiti_snmp Prometheus scrapes.
+      stage.labels {
+        values = {
+          instance = "hostname",
+        }
+      }
+
+      // Drop the intermediate hostname label added by the syslog receiver to
+      // avoid duplicate cardinality.
+      stage.label_drop {
+        values = ["hostname"]
+      }
+
+      forward_to = [loki.write.loki.receiver]
+    }
+
+    loki.process "ubiquiti" {
+      stage.labels {
+        values = {
+          instance = "hostname",
+        }
+      }
+
+      stage.label_drop {
+        values = ["hostname"]
+      }
+
+      forward_to = [loki.write.loki.receiver]
+    }
+
+    // ─── Loki output ─────────────────────────────────────────────────────────────
+
+    loki.write "loki" {
+      endpoint {
+        url = "http://loki.monitoring:3100/loki/api/v1/push"
+      }
+    }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: alloy-syslog
+  namespace: monitoring
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: alloy-syslog
+  strategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: alloy-syslog
+    spec:
+      containers:
+        - name: alloy
+          image: reg.ygnv.my.id/docker/grafana/alloy:v1.9.2
+          imagePullPolicy: IfNotPresent
+          args:
+            - run
+            - /etc/alloy/config.alloy
+            - --storage.path=/tmp/alloy
+            - --server.http.listen-addr=0.0.0.0:12345
+          ports:
+            - name: http-metrics
+              containerPort: 12345
+            - name: syslog-mikrotik
+              containerPort: 5140
+              protocol: UDP
+            - name: syslog-ubiquiti
+              containerPort: 5141
+              protocol: UDP
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+          volumeMounts:
+            - name: config
+              mountPath: /etc/alloy
+      volumes:
+        - name: config
+          configMap:
+            name: alloy-syslog-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: alloy-syslog
+  namespace: monitoring
+  annotations:
+    metallb.io/address-pool: "main-pool"
+    metallb.io/allow-shared-ip: "services"
+spec:
+  type: LoadBalancer
+  loadBalancerIP: 10.1.1.54
+  selector:
+    app: alloy-syslog
+  ports:
+    - name: http-metrics
+      port: 12345
+      targetPort: http-metrics
+      protocol: TCP
+    - name: syslog-mikrotik
+      port: 5140
+      targetPort: syslog-mikrotik
+      protocol: UDP
+    - name: syslog-ubiquiti
+      port: 5141
+      targetPort: syslog-ubiquiti
+      protocol: UDP
