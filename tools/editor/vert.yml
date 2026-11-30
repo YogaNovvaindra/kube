@@ -25,7 +25,7 @@ spec:
     spec:
       containers:
       - name: vert
-        image: reg.ygnv.my.id/ghcr/vert-sh/vert:latest
+        image: ghcr.io/vert-sh/vert:latest
         imagePullPolicy: IfNotPresent
         resources:
           requests:
