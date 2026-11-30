@@ -127,7 +127,6 @@ metadata:
 spec:
   type: LoadBalancer
   loadBalancerIP: 10.1.1.54
-  externalTrafficPolicy: Local
   selector:
     app: alloy-syslog
   ports:
