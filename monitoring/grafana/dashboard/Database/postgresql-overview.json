@@ -416,10 +416,12 @@
                     "cellOptions": {
                       "type": "auto"
                     },
+                    "filterable": false,
                     "footer": {
                       "reducers": []
                     },
-                    "inspect": false
+                    "inspect": false,
+                    "minWidth": 50
                   },
                   "thresholds": {
                     "mode": "percentage",
@@ -472,6 +474,7 @@
               },
               "options": {
                 "cellHeight": "sm",
+                "enablePagination": false,
                 "showHeader": true,
                 "sortBy": [
                   {
@@ -559,7 +562,8 @@
                     "footer": {
                       "reducers": []
                     },
-                    "inspect": false
+                    "inspect": false,
+                    "minWidth": 50
                   },
                   "thresholds": {
                     "mode": "absolute",
