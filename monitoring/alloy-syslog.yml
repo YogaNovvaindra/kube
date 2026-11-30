@@ -5,17 +5,16 @@ metadata:
   namespace: monitoring
 data:
   config.alloy: |
-    // ─── Syslog receivers ───────────────────────────────────────────────────────
+    // ─── Relabel rules ──────────────────────────────────────────────────────────
 
-    loki.relabel "syslog" {
+    // MikroTik: hostname (router identity) wins, source IP as fallback
+    loki.relabel "mikrotik" {
       forward_to = []
 
-      // fallback: source IP
       rule {
         source_labels = ["__syslog_connection_ip_address"]
         target_label  = "instance"
       }
-      // override with hostname when present
       rule {
         source_labels = ["__syslog_message_hostname"]
         regex         = "(.+)"
@@ -27,6 +26,18 @@ data:
         target_label  = "severity"
       }
     }
+
+    // Ubiquiti: severity only, instance is static per listener
+    loki.relabel "ubiquiti" {
+      forward_to = []
+
+      rule {
+        source_labels = ["__syslog_message_severity"]
+        target_label  = "severity"
+      }
+    }
+
+    // ─── Syslog receivers ───────────────────────────────────────────────────────
 
     loki.source.syslog "mikrotik" {
       listener {
@@ -41,11 +52,11 @@ data:
           platform = "mikrotik",
         }
       }
-      relabel_rules = loki.relabel.syslog.rules
+      relabel_rules = loki.relabel.mikrotik.rules
       forward_to    = [loki.write.loki.receiver]
     }
 
-    loki.source.syslog "ubiquiti" {
+    loki.source.syslog "ubi_ap" {
       listener {
         address                = "0.0.0.0:5141"
         protocol               = "udp"
@@ -56,11 +67,32 @@ data:
           job      = "ubiquiti_syslog",
           cluster  = "network_cluster",
           platform = "ubiquiti",
+          instance = "lb5_ac_ap",
         }
       }
-      relabel_rules = loki.relabel.syslog.rules
+      relabel_rules = loki.relabel.ubiquiti.rules
       forward_to    = [loki.write.loki.receiver]
     }
+
+    loki.source.syslog "ubi_station" {
+      listener {
+        address                = "0.0.0.0:5143"
+        protocol               = "udp"
+        syslog_format          = "rfc3164"
+        idle_timeout           = "30s"
+        use_incoming_timestamp = false
+        labels = {
+          job      = "ubiquiti_syslog",
+          cluster  = "network_cluster",
+          platform = "ubiquiti",
+          instance = "lb5_ac",
+        }
+      }
+      relabel_rules = loki.relabel.ubiquiti.rules
+      forward_to    = [loki.write.loki.receiver]
+    }
+
+    // ─── Loki output ────────────────────────────────────────────────────────────
 
     loki.write "loki" {
       endpoint {
@@ -101,8 +133,11 @@ spec:
             - name: syslog-mikrotik
               containerPort: 5140
               protocol: UDP
-            - name: syslog-ubiquiti
+            - name: syslog-ubi-ap
               containerPort: 5141
+              protocol: UDP
+            - name: syslog-ubi-station
+              containerPort: 5143
               protocol: UDP
           resources:
             requests:
@@ -138,7 +173,11 @@ spec:
       port: 5140
       targetPort: syslog-mikrotik
       protocol: UDP
-    - name: syslog-ubiquiti
+    - name: syslog-ubi-ap
       port: 5141
-      targetPort: syslog-ubiquiti
+      targetPort: syslog-ubi-ap
+      protocol: UDP
+    - name: syslog-ubi-station
+      port: 5143
+      targetPort: syslog-ubi-station
       protocol: UDP
