@@ -18,7 +18,7 @@ spec:
         kubernetes.io/arch: amd64
       containers:
         - name: discord-keel-bridge
-          image: reg.ygnv.my.id/docker/gabisonfire/discord-keel-bridge:1.0
+          image: ghcr.io/yoganovvaindra/discord-keel-bridge:dev
           imagePullPolicy: IfNotPresent
           resources:
             requests:
