@@ -136,7 +136,7 @@ spec:
             - name: syslog-ubi-ap
               containerPort: 5141
               protocol: UDP
-            - name: syslog-ubi-station
+            - name: syslog-ubi-sta
               containerPort: 5143
               protocol: UDP
           resources:
@@ -177,7 +177,7 @@ spec:
       port: 5141
       targetPort: syslog-ubi-ap
       protocol: UDP
-    - name: syslog-ubi-station
+    - name: syslog-ubi-sta
       port: 5143
-      targetPort: syslog-ubi-station
+      targetPort: syslog-ubi-sta
       protocol: UDP
