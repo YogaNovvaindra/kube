@@ -81,7 +81,7 @@
                     "steps": [
                       {
                         "color": "blue",
-                        "value": null
+                        "value": 0
                       }
                     ]
                   },
@@ -107,7 +107,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.1.1"
+            "version": "13.3.2"
           }
         }
       },
@@ -162,7 +162,7 @@
                     "steps": [
                       {
                         "color": "blue",
-                        "value": null
+                        "value": 0
                       },
                       {
                         "color": "orange",
@@ -186,6 +186,7 @@
                   "placement": "bottom",
                   "showLegend": false
                 },
+                "maxVizHeight": 300,
                 "minVizHeight": 16,
                 "minVizWidth": 8,
                 "namePlacement": "auto",
@@ -197,10 +198,11 @@
                 },
                 "showUnfilled": true,
                 "sizing": "auto",
+                "textMode": "auto",
                 "valueMode": "color"
               }
             },
-            "version": "13.1.1"
+            "version": "13.3.2"
           }
         }
       },
@@ -263,7 +265,7 @@
                     "steps": [
                       {
                         "color": "green",
-                        "value": null
+                        "value": 0
                       }
                     ]
                   }
@@ -289,7 +291,7 @@
                           "steps": [
                             {
                               "color": "transparent",
-                              "value": null
+                              "value": 0
                             },
                             {
                               "color": "red",
@@ -320,7 +322,7 @@
                           "steps": [
                             {
                               "color": "transparent",
-                              "value": null
+                              "value": 0
                             },
                             {
                               "color": "orange",
@@ -459,7 +461,7 @@
                           "steps": [
                             {
                               "color": "transparent",
-                              "value": null
+                              "value": 0
                             },
                             {
                               "color": "yellow",
@@ -490,7 +492,7 @@
                           "steps": [
                             {
                               "color": "transparent",
-                              "value": null
+                              "value": 0
                             },
                             {
                               "color": "blue",
@@ -521,7 +523,7 @@
                           "steps": [
                             {
                               "color": "transparent",
-                              "value": null
+                              "value": 0
                             },
                             {
                               "color": "purple",
@@ -536,10 +538,11 @@
               },
               "options": {
                 "cellHeight": "sm",
-                "showHeader": true
+                "showHeader": true,
+                "zebraStriping": false
               }
             },
-            "version": "13.1.1"
+            "version": "13.3.2"
           }
         }
       },
@@ -602,7 +605,7 @@
                     "steps": [
                       {
                         "color": "green",
-                        "value": null
+                        "value": 0
                       }
                     ]
                   }
@@ -768,7 +771,7 @@
                           "steps": [
                             {
                               "color": "transparent",
-                              "value": null
+                              "value": 0
                             },
                             {
                               "color": "yellow",
@@ -846,7 +849,7 @@
                           "steps": [
                             {
                               "color": "blue",
-                              "value": null
+                              "value": 0
                             },
                             {
                               "color": "orange",
@@ -865,10 +868,11 @@
               },
               "options": {
                 "cellHeight": "sm",
-                "showHeader": true
+                "showHeader": true,
+                "zebraStriping": false
               }
             },
-            "version": "13.1.1"
+            "version": "13.3.2"
           }
         }
       },
@@ -957,7 +961,7 @@
                     "steps": [
                       {
                         "color": "green",
-                        "value": null
+                        "value": 0
                       }
                     ]
                   },
@@ -1027,7 +1031,7 @@
                 }
               }
             },
-            "version": "13.1.1"
+            "version": "13.3.2"
           }
         }
       },
@@ -1082,7 +1086,7 @@
                     "steps": [
                       {
                         "color": "green",
-                        "value": null
+                        "value": 0
                       },
                       {
                         "color": "red",
@@ -1112,7 +1116,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.1.1"
+            "version": "13.3.2"
           }
         }
       },
@@ -1167,7 +1171,7 @@
                     "steps": [
                       {
                         "color": "green",
-                        "value": null
+                        "value": 0
                       },
                       {
                         "color": "orange",
@@ -1197,7 +1201,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.1.1"
+            "version": "13.3.2"
           }
         }
       },
@@ -1252,7 +1256,7 @@
                     "steps": [
                       {
                         "color": "yellow",
-                        "value": null
+                        "value": 0
                       }
                     ]
                   },
@@ -1278,7 +1282,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.1.1"
+            "version": "13.3.2"
           }
         }
       },
@@ -1333,7 +1337,7 @@
                     "steps": [
                       {
                         "color": "light-blue",
-                        "value": null
+                        "value": 0
                       }
                     ]
                   },
@@ -1359,7 +1363,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.1.1"
+            "version": "13.3.2"
           }
         }
       },
@@ -1414,7 +1418,7 @@
                     "steps": [
                       {
                         "color": "purple",
-                        "value": null
+                        "value": 0
                       }
                     ]
                   },
@@ -1440,7 +1444,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.1.1"
+            "version": "13.3.2"
           }
         }
       },
@@ -1488,6 +1492,7 @@
               "fieldConfig": {
                 "defaults": {
                   "color": {
+                    "fixedColor": "#73BF69",
                     "mode": "palette-classic"
                   },
                   "custom": {
@@ -1602,7 +1607,7 @@
                 }
               }
             },
-            "version": "13.1.1"
+            "version": "13.3.2"
           }
         }
       },
@@ -1650,6 +1655,7 @@
               "fieldConfig": {
                 "defaults": {
                   "color": {
+                    "fixedColor": "#73BF69",
                     "mode": "palette-classic"
                   },
                   "custom": {
@@ -1688,7 +1694,7 @@
                 }
               }
             },
-            "version": "13.1.1"
+            "version": "13.3.2"
           }
         }
       },
@@ -1743,7 +1749,7 @@
                     "steps": [
                       {
                         "color": "green",
-                        "value": null
+                        "value": 0
                       },
                       {
                         "color": "orange",
@@ -1767,6 +1773,7 @@
                   "placement": "bottom",
                   "showLegend": false
                 },
+                "maxVizHeight": 300,
                 "minVizHeight": 16,
                 "minVizWidth": 8,
                 "namePlacement": "auto",
@@ -1778,10 +1785,11 @@
                 },
                 "showUnfilled": true,
                 "sizing": "auto",
+                "textMode": "auto",
                 "valueMode": "color"
               }
             },
-            "version": "13.1.1"
+            "version": "13.3.2"
           }
         }
       }
@@ -2095,6 +2103,7 @@
           },
           "refresh": "onDashboardLoad",
           "regex": "",
+          "regexApplyTo": "value",
           "skipUrlSync": false,
           "sort": "alphabeticalAsc"
         }
@@ -2130,6 +2139,7 @@
           },
           "refresh": "onDashboardLoad",
           "regex": "",
+          "regexApplyTo": "value",
           "skipUrlSync": false,
           "sort": "alphabeticalAsc"
         }
@@ -2180,7 +2190,8 @@
             }
           ],
           "query": "Critical,High,Medium,Low,Unknown",
-          "skipUrlSync": false
+          "skipUrlSync": false,
+          "valuesFormat": "csv"
         }
       }
     ]
