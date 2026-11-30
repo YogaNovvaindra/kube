@@ -12,8 +12,6 @@ data:
         address  = "0.0.0.0:5140"
         protocol = "udp"
         idle_timeout = "30s"
-        label_structured_data = true
-        use_rfc5424_message = true
         labels = {
           job      = "mikrotik_syslog",
           cluster  = "network_cluster",
