@@ -76,7 +76,7 @@ data:
   SUMMARY_TIMEOUT: "300s"
 
   # Investigator
-  LLM_BASE_URLS: "https://freellmapi.ygnv.my.id/v1,https://integrate.api.nvidia.com/v1"
+  LLM_BASE_URLS: "https://integrate.api.nvidia.com/v1,https://freellmapi.ygnv.my.id/v1"
   LLM_MODELS: "auto,poolside/laguna-xs-2.1"
   # Prometheus/Loki for evidence enrichment (investigator only)
   PROMETHEUS_URL: "http://prometheus.monitoring.svc.cluster.local:9090"
