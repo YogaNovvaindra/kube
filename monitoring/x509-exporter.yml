@@ -22,6 +22,13 @@ spec:
         - name: x509-exporter
           image: reg.ygnv.my.id/ghcr/enix/x509-certificate-exporter:4.2.4
           imagePullPolicy: IfNotPresent
+          securityContext:
+            runAsUser: 0
+            runAsGroup: 0
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
           args:
             - --watch-file=/host-certs/ca.crt
             - --watch-file=/host-certs/server.crt
