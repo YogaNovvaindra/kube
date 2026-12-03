@@ -842,7 +842,7 @@ data:
     - orgId: 1
       name: Kubernetes Host Certificates
       folder: Kubernetes
-      interval: 5m
+      interval: 1h
       rules:
       - uid: kube_host_cert_expiry_warning
         title: Kubernetes Host Certificate Expiring Soon
