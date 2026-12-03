@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: x509-exporter
+  namespace: monitoring
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: x509-exporter
+  template:
+    metadata:
+      labels:
+        app: x509-exporter
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: kube-1
+      tolerations:
+        - operator: Exists
+      containers:
+        - name: x509-exporter
+          image: reg.ygnv.my.id/ghcr/enix/x509-certificate-exporter:4.2.4
+          imagePullPolicy: IfNotPresent
+          args:
+            - --watch-file=/host-certs/ca.crt
+            - --watch-file=/host-certs/server.crt
+            - --watch-file=/host-certs/front-proxy-client.crt
+            - --watch-file=/host-certs/front-proxy.crt
+            - --watch-file=/host-certs/apiserver-kubelet-client.crt
+            - --listen-address=:9793
+          ports:
+            - name: metrics
+              containerPort: 9793
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              memory: 32Mi
+          volumeMounts:
+            - name: microk8s-certs
+              mountPath: /host-certs
+              readOnly: true
+      volumes:
+        - name: microk8s-certs
+          hostPath:
+            path: /var/snap/microk8s/current/certs
+            type: Directory
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: x509-exporter
+  namespace: monitoring
+spec:
+  selector:
+    app: x509-exporter
+  ports:
+    - name: metrics
+      port: 9793
+      targetPort: metrics

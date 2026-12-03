@@ -104,6 +104,29 @@ data:
           - target_label: platform
             replacement: kubernetes
 
+      - job_name: x509_exporter
+        kubernetes_sd_configs:
+          - role: pod
+            namespaces:
+              names: [monitoring]
+        relabel_configs:
+          - source_labels: [__meta_kubernetes_pod_label_app]
+            action: keep
+            regex: x509-exporter
+          - source_labels: [__meta_kubernetes_pod_ip]
+            target_label: __address__
+            replacement: $1:9793
+          - source_labels: [__meta_kubernetes_namespace]
+            target_label: namespace
+          - source_labels: [__meta_kubernetes_pod_name]
+            target_label: pod
+          - source_labels: [__meta_kubernetes_pod_node_name]
+            target_label: node
+          - target_label: cluster
+            replacement: kube_cluster
+          - target_label: platform
+            replacement: kubernetes
+
       # Proxmox VE monitoring
       - job_name: proxmox
         metrics_path: /pve
