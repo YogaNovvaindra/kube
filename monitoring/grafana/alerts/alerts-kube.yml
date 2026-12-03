@@ -839,3 +839,200 @@ data:
           actionable: 'true'
         noDataState: NoData
         execErrState: Error
+    - orgId: 1
+      name: Kubernetes Host Certificates
+      folder: Kubernetes
+      interval: 5m
+      rules:
+      - uid: kube_host_cert_expiry_warning
+        title: Kubernetes Host Certificate Expiring Soon
+        condition: C
+        data:
+        - refId: A
+          relativeTimeRange:
+            from: 300
+            to: 0
+          datasourceUid: prometheus
+          model:
+            datasource:
+              type: prometheus
+              uid: prometheus
+            editorMode: code
+            expr: "(x509_cert_not_after{job=\"x509_exporter\"} - time()) / 86400 < 30 and (x509_cert_not_after{job=\"x509_exporter\"} - time()) / 86400 >= 7"
+            instant: true
+            range: false
+            refId: A
+        - refId: B
+          datasourceUid: __expr__
+          model:
+            datasource:
+              type: __expr__
+              uid: __expr__
+            expression: A
+            reducer: last
+            refId: B
+            type: reduce
+        - refId: C
+          datasourceUid: __expr__
+          model:
+            datasource:
+              type: __expr__
+              uid: __expr__
+            expression: B
+            refId: C
+            type: threshold
+            conditions:
+            - evaluator:
+                params:
+                - 30
+                type: lt
+              operator:
+                type: and
+              query:
+                params:
+                - C
+              reducer:
+                params: []
+                type: last
+              type: query
+        for: 1h
+        annotations:
+          summary: 'Kubernetes host certificate expiring soon on {{ $labels.node }}'
+          description: 'Certificate {{ $labels.filepath }} expires in {{ $values.B.Value | printf "%.1f" }} days. Follow the cluster''s certificate renewal procedure.'
+          value: '{{ $values.B.Value | printf "%.1f" }} days'
+        labels:
+          severity: warning
+          domain: kubernetes
+          component: certificate
+          owner: platform
+          actionable: 'true'
+        noDataState: NoData
+        execErrState: Error
+      - uid: kube_host_cert_expiry_critical
+        title: Kubernetes Host Certificate Expiring Within 7 Days
+        condition: C
+        data:
+        - refId: A
+          relativeTimeRange:
+            from: 300
+            to: 0
+          datasourceUid: prometheus
+          model:
+            datasource:
+              type: prometheus
+              uid: prometheus
+            editorMode: code
+            expr: "(x509_cert_not_after{job=\"x509_exporter\"} - time()) / 86400 < 7 and (x509_cert_not_after{job=\"x509_exporter\"} - time()) / 86400 >= 0"
+            instant: true
+            range: false
+            refId: A
+        - refId: B
+          datasourceUid: __expr__
+          model:
+            datasource:
+              type: __expr__
+              uid: __expr__
+            expression: A
+            reducer: last
+            refId: B
+            type: reduce
+        - refId: C
+          datasourceUid: __expr__
+          model:
+            datasource:
+              type: __expr__
+              uid: __expr__
+            expression: B
+            refId: C
+            type: threshold
+            conditions:
+            - evaluator:
+                params:
+                - 7
+                type: lt
+              operator:
+                type: and
+              query:
+                params:
+                - C
+              reducer:
+                params: []
+                type: last
+              type: query
+        for: 10m
+        annotations:
+          summary: 'Kubernetes host certificate expires within 7 days on {{ $labels.node }}'
+          description: 'URGENT: {{ $labels.filepath }} expires in {{ $values.B.Value | printf "%.1f" }} days. Follow the cluster''s certificate renewal procedure.'
+          value: '{{ $values.B.Value | printf "%.1f" }} days'
+        labels:
+          severity: critical
+          domain: kubernetes
+          component: certificate
+          owner: platform
+          actionable: 'true'
+        noDataState: NoData
+        execErrState: Error
+      - uid: kube_host_cert_expired
+        title: Kubernetes Host Certificate Expired
+        condition: C
+        data:
+        - refId: A
+          relativeTimeRange:
+            from: 300
+            to: 0
+          datasourceUid: prometheus
+          model:
+            datasource:
+              type: prometheus
+              uid: prometheus
+            editorMode: code
+            expr: "(x509_cert_not_after{job=\"x509_exporter\"} - time()) / 86400"
+            instant: true
+            range: false
+            refId: A
+        - refId: B
+          datasourceUid: __expr__
+          model:
+            datasource:
+              type: __expr__
+              uid: __expr__
+            expression: A
+            reducer: last
+            refId: B
+            type: reduce
+        - refId: C
+          datasourceUid: __expr__
+          model:
+            datasource:
+              type: __expr__
+              uid: __expr__
+            expression: B
+            refId: C
+            type: threshold
+            conditions:
+            - evaluator:
+                params:
+                - 0
+                type: lt
+              operator:
+                type: and
+              query:
+                params:
+                - C
+              reducer:
+                params: []
+                type: last
+              type: query
+        for: 0s
+        annotations:
+          summary: 'Kubernetes host certificate expired on {{ $labels.node }}'
+          description: 'Certificate {{ $labels.filepath }} has expired. Follow the cluster''s certificate renewal procedure immediately.'
+          value: '{{ $values.B.Value | printf "%.1f" }} days'
+        labels:
+          severity: critical
+          domain: kubernetes
+          component: certificate
+          owner: platform
+          actionable: 'true'
+        noDataState: NoData
+        execErrState: Error

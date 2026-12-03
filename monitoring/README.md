@@ -52,6 +52,7 @@ Metrics are collected from various sources using dedicated exporters:
 | **Node Exporter** | [`node-exporter.yml`](node-exporter.yml) | `9100` | Hardware & OS metrics (DaemonSet, host network) |
 | **Kube State Metrics** | [`kube-state-metrics.yml`](kube-state-metrics.yml) | `8080` | Cluster-level resource state metrics |
 | **PVE Exporter** | [`pve-exporter.yml`](pve-exporter.yml) | `9221` | Proxmox VE host/guest metrics |
+| **X.509 Certificate Exporter** | [`x509-exporter.yml`](x509-exporter.yml) | `9793` | MicroK8s certificate expiry metrics from `kube-1` |
 | **MKTXP** | [`mktxp.yml`](mktxp.yml) | `49090` | MikroTik router metrics (E50UG, SXT5HPnD) |
 | **SNMP Exporter** | [`snmp-exporter.yml`](snmp-exporter.yml) | — | Network device metrics via SNMP |
 | **AdGuard Exporter** | [`adguard-exporter.yml`](adguard-exporter.yml) | `9618` | AdGuard DNS server metrics |
@@ -78,7 +79,7 @@ Metrics are collected from various sources using dedicated exporters:
 - **Image**: `grafana/grafana:13.0.2`
 - **Sidecar**: `grafana-image-renderer:v5.8.8` on port `8081` for panel screenshots
 - **Auth**: Authentik OAuth2 SSO (`auth.ygnv.my.id`)
-- **Alerts**: 64 provisioned rules in 20 evaluation groups, organized by Infrastructure, Kubernetes, Storage, Network, Applications, and Databases
+- **Alerts**: 67 provisioned rules in 21 evaluation groups, organized by Infrastructure, Kubernetes, Storage, Network, Applications, and Databases
 - **Ingress**: `grafana.ygnv.my.id`
 
 #### Alert organization
@@ -86,7 +87,7 @@ Metrics are collected from various sources using dedicated exporters:
 | Domain | Evaluation groups |
 |--------|-------------------|
 | Infrastructure | Linux Health, Linux Capacity, Proxmox Health, Proxmox Capacity, Monitoring Availability |
-| Kubernetes | Nodes, Workloads, Capacity, Certificates |
+| Kubernetes | Nodes, Workloads, Capacity, Certificates, Host Certificates |
 | Storage | Ceph Health, Ceph Performance, Ceph Capacity |
 | Network | MikroTik Health, MikroTik Capacity, Ubiquiti Links |
 | Applications | Application Services, Cloudflare Tunnel |
