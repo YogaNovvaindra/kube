@@ -30,6 +30,8 @@ spec:
         - name: tofa
           image: reg.ygnv.my.id/ghcr/tofatv/tofa:0.14.0
           imagePullPolicy: Always
+          securityContext:
+            privileged: true
           resources:
             requests:
               memory: 512Mi
