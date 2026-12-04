@@ -39,6 +39,8 @@ spec:
           env:
             - name: TZ
               value: "Asia/Jakarta"
+            - name: TOFA_PORT
+              value: "33333"
           startupProbe:
             httpGet:
               path: /api/v1/health
