@@ -70,3 +70,5 @@ Media files are served from:
 > **Note**: Plex and Jellyfin are pinned to `kube-2` (GPU-equipped node) via `nodeSelector: kubernetes.io/hostname: kube-2`.
 
 To claim Tofa for the first time, open `http://10.1.1.53:33333` from a device on the local network; the public ingress hostname is not accepted for an initial claim. Tofa's media paths are `/media/Movies`, `/media/TV`, and `/media/Music`.
+
+Tofa uses the `postgres` user and a dedicated `tofa` database on the PostgreSQL service in the `db` namespace. Its database is included in the existing PostgreSQL backup job. This gives Tofa PostgreSQL superuser privileges.

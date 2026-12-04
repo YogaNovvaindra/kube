@@ -41,6 +41,23 @@ spec:
               value: "Asia/Jakarta"
             - name: TOFA_PORT
               value: "33333"
+            - name: DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: tofa-credentials
+                  key: DB_USER
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: tofa-credentials
+                  key: DB_PASSWORD
+            - name: DATABASE_URL
+              value: "postgres://$(DB_USER):$(DB_PASSWORD)@postgres.db.svc.cluster.local:5432/tofa"
+            - name: SESSION_SIGNING_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: tofa-credentials
+                  key: SESSION_SIGNING_KEY
           startupProbe:
             httpGet:
               path: /api/v1/health
@@ -62,8 +79,6 @@ spec:
               mountPath: /dev/dri
             - name: tofa-data
               mountPath: /data
-            - name: tofa-shm
-              mountPath: /dev/shm
             - name: media-movies
               mountPath: /media/Movies
               readOnly: true
@@ -81,10 +96,6 @@ spec:
         - name: tofa-data
           persistentVolumeClaim:
             claimName: media-tofa-pvc
-        - name: tofa-shm
-          emptyDir:
-            medium: Memory
-            sizeLimit: 512Mi
         - name: media-movies
           hostPath:
             path: /mnt/cephfs/data/Videos/Movies
