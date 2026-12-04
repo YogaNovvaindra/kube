@@ -465,7 +465,7 @@ data:
             showEpisodeNumber: true # optional, defaults to false
             expandOneStreamToTwoRows: false # optional, defaults to true
       - Tofa:
-          icon: https://tofa.tv/favicon.ico
+          icon: https://tofa.tv/logo.svg
           href: https://tofa.ygnv.my.id
           description: Self-hosted media streaming server
           siteMonitor: http://tofa.media:33333
