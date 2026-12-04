@@ -1,6 +1,6 @@
 # 🎬 Media Stack
 
-The media stack provides automated media management, downloading, streaming, and content discovery capabilities across two media servers.
+The media stack provides automated media management, downloading, streaming, and content discovery across multiple media servers.
 
 ## 📂 Structure
 
@@ -18,6 +18,7 @@ The media stack provides automated media management, downloading, streaming, and
 | **Tautulli** | [`tautulli.yml`](tautulli.yml) | Plex usage monitoring and analytics |
 | **Maintainerr** | [`maintainerr.yml`](maintainerr.yml) | Rule-based media library cleanup & management |
 | **Crosswatch** | [`crosswatch.yml`](crosswatch.yml) | Cross-platform media watch progress synchronization |
+| **Tofa** | [`tofa.yml`](tofa.yml) | Personal streaming server for movies, TV, and music |
 | **FlareSolverr** | [`flaresolverr.yml`](flaresolverr.yml) | Proxy server to bypass Cloudflare protection for indexers |
 | **slskd** | [`slskd.yml`](slskd.yml) | Soulseek daemon & HTTP API for music downloads |
 | **DroppedNeedle** | [`droppedneedle.yml`](droppedneedle.yml) | Music request & discovery engine using slskd |
@@ -60,9 +61,12 @@ Media files are served from:
 | Seerr | `https://seerr.ygnv.my.id` |
 | Tautulli | `https://tautulli.ygnv.my.id` |
 | Maintainerr | `https://maintainerr.ygnv.my.id` |
+| Tofa | `https://tofa.ygnv.my.id` |
 | Crosswatch | `https://crosswatch.ygnv.my.id` |
 | Radarr | `https://radarr.ygnv.my.id` |
 | slskd | `https://slskd.ygnv.my.id` |
 | DroppedNeedle | `https://droppedneedle.ygnv.my.id` |
 
 > **Note**: Plex and Jellyfin are pinned to `kube-2` (GPU-equipped node) via `nodeSelector: kubernetes.io/hostname: kube-2`.
+
+To claim Tofa for the first time, open `http://10.1.1.53:33333` from a device on the local network; the public ingress hostname is not accepted for an initial claim. Tofa's media paths are `/media/Movies`, `/media/TV`, and `/media/Music`.

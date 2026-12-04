@@ -262,6 +262,35 @@ spec:
 apiVersion: v1
 kind: PersistentVolume
 metadata:
+  name: media-tofa-pv
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: cephfs
+  hostPath:
+    path: /mnt/cephfs/docker/media/tofa
+    type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: media-tofa-pvc
+  namespace: media
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: cephfs
+  volumeName: media-tofa-pv
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
   name: media-transmission-pv
 spec:
   capacity:

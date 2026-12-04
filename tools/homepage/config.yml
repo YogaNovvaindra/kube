@@ -464,6 +464,11 @@ data:
             enableUser: true # optional, defaults to false
             showEpisodeNumber: true # optional, defaults to false
             expandOneStreamToTwoRows: false # optional, defaults to true
+      - Tofa:
+          icon: https://tofa.tv/favicon.ico
+          href: https://tofa.ygnv.my.id
+          description: Self-hosted media streaming server
+          siteMonitor: http://tofa.media:33333
       - Prowlarr:
           icon: prowlarr.png
           href: https://prowlarr.ygnv.my.id
@@ -535,11 +540,11 @@ data:
           siteMonitor: http://crosswatch.media:8787
 
     - AI:
-      - Hermes Agent:
-          icon: https://cdn.hermesagents.net/public/images/hermes-avatar.png
-          href: https://hermes.ygnv.my.id
-          description: The self-improving AI agent
-          siteMonitor: http://hermes.tools:9119
+      # - Hermes Agent:
+      #     icon: https://cdn.hermesagents.net/public/images/hermes-avatar.png
+      #     href: https://hermes.ygnv.my.id
+      #     description: The self-improving AI agent
+      #     siteMonitor: http://hermes.tools:9119
       - FreeLLMAPI:
           icon: https://dl.lazycat.cloud/appstore/metarepo/apps/cloud.lazycat.app.freellmapi/icon.png
           href: https://freellmapi.ygnv.my.id
@@ -583,11 +588,11 @@ data:
           href: https://tools.ygnv.my.id
           description: Collection of useful IT utilities and tools
           siteMonitor: http://it-tools.tools:80
-      - ArchiveTeam Warrior:
-          icon: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnnWsvG9FeXS4Y3P-zGT2L4MsOzP9_itgwbw&s
-          href: https://warrior.ygnv.my.id
-          description: Tool for archiving and preserving web pages
-          siteMonitor: http://warrior:8001
+      # - ArchiveTeam Warrior:
+      #     icon: https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnnWsvG9FeXS4Y3P-zGT2L4MsOzP9_itgwbw&s
+      #     href: https://warrior.ygnv.my.id
+      #     description: Tool for archiving and preserving web pages
+      #     siteMonitor: http://warrior:8001
 
     - Content Creation:
       - Outline:

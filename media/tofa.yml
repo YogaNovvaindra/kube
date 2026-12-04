@@ -1,0 +1,134 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tofa
+  namespace: media
+  labels:
+    app: tofa
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: tofa
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: tofa
+    spec:
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      nodeSelector:
+        kubernetes.io/hostname: kube-2
+      securityContext:
+        supplementalGroups:
+          - 44
+          - 109
+      containers:
+        - name: tofa
+          image: reg.ygnv.my.id/ghcr/tofatv/tofa:0.14.0
+          imagePullPolicy: Always
+          resources:
+            requests:
+              memory: 512Mi
+          ports:
+            - containerPort: 33333
+              protocol: TCP
+          env:
+            - name: TZ
+              value: "Asia/Jakarta"
+          startupProbe:
+            httpGet:
+              path: /api/v1/health
+              port: 33333
+            periodSeconds: 10
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: 33333
+            periodSeconds: 30
+          livenessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: 33333
+            periodSeconds: 30
+          volumeMounts:
+            - name: dev-dri
+              mountPath: /dev/dri
+            - name: tofa-data
+              mountPath: /data
+            - name: tofa-shm
+              mountPath: /dev/shm
+            - name: media-movies
+              mountPath: /media/Movies
+              readOnly: true
+            - name: media-tv
+              mountPath: /media/TV
+              readOnly: true
+            - name: media-music
+              mountPath: /media/Music
+              readOnly: true
+      volumes:
+        - name: dev-dri
+          hostPath:
+            path: /dev/dri
+            type: Directory
+        - name: tofa-data
+          persistentVolumeClaim:
+            claimName: media-tofa-pvc
+        - name: tofa-shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 512Mi
+        - name: media-movies
+          hostPath:
+            path: /mnt/cephfs/data/Videos/Movies
+            type: Directory
+        - name: media-tv
+          hostPath:
+            path: /mnt/cephfs/data/Videos/TV
+            type: Directory
+        - name: media-music
+          hostPath:
+            path: /mnt/cephfs/data/Music
+            type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tofa
+  namespace: media
+  labels:
+    app: tofa
+  annotations:
+    metallb.io/address-pool: "main-pool"
+    metallb.io/allow-shared-ip: "media"
+spec:
+  selector:
+    app: tofa
+  type: LoadBalancer
+  loadBalancerIP: 10.1.1.53
+  ports:
+    - protocol: TCP
+      port: 33333
+      targetPort: 33333
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: tofa
+  namespace: media
+spec:
+  entryPoints:
+    - http
+    - https
+  routes:
+    - match: Host(`tofa.ygnv.my.id`)
+      kind: Rule
+      services:
+        - name: tofa
+          port: 33333
+  tls: {}
