@@ -173,7 +173,7 @@ spec:
             kubernetes.io/arch: amd64
           containers:
           - name: postgres-dumper
-            image: reg.ygnv.my.id/docker/pgautoupgrade/pgautoupgrade:debian@sha256:ea233fc56c8a8a0da5120be8bc1ee396bd38f6dd9d5c09aa854f9fa17caeed1d
+            image: reg.ygnv.my.id/docker/pgautoupgrade/pgautoupgrade:debian@sha256:46839dcf92589a35a5b37b78231cc06e04080a1904c9ddb8ad26050e5c5e7bc9
             imagePullPolicy: IfNotPresent
             env:
             - name: DISCORD_WEBHOOK_URL
@@ -236,7 +236,7 @@ spec:
             kubernetes.io/arch: amd64
           containers:
           - name: postgres-snapshotter
-            image: reg.ygnv.my.id/docker/pgautoupgrade/pgautoupgrade:debian@sha256:ea233fc56c8a8a0da5120be8bc1ee396bd38f6dd9d5c09aa854f9fa17caeed1d
+            image: reg.ygnv.my.id/docker/pgautoupgrade/pgautoupgrade:debian@sha256:46839dcf92589a35a5b37b78231cc06e04080a1904c9ddb8ad26050e5c5e7bc9
             imagePullPolicy: IfNotPresent
             env:
             - name: DISCORD_WEBHOOK_URL
