@@ -28,7 +28,7 @@ spec:
           - 109
       containers:
         - name: tofa
-          image: reg.ygnv.my.id/ghcr/tofatv/tofa:0.14.0
+          image: reg.ygnv.my.id/ghcr/tofatv/tofa:0.15.0
           imagePullPolicy: Always
           securityContext:
             privileged: true
