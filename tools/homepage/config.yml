@@ -450,11 +450,11 @@ data:
             type: plex
             url: http://plex.media:32400
             key: ${PLEX_KEY} # see http://www.plexopedia.com/plex-media-server/general/plex-token/
-      - Jellyfin:
-          icon: jellyfin.png
-          href: https://jellyfin.ygnv.my.id
-          description: Open-source media server alternative
-          siteMonitor: http://jellyfin.media:8096
+      # - Jellyfin:
+      #     icon: jellyfin.png
+      #     href: https://jellyfin.ygnv.my.id
+      #     description: Open-source media server alternative
+      #     siteMonitor: http://jellyfin.media:8096
           widget:
             type: jellyfin
             url: http://jellyfin.media:8096
