@@ -455,17 +455,17 @@ data:
       #     href: https://jellyfin.ygnv.my.id
       #     description: Open-source media server alternative
       #     siteMonitor: http://jellyfin.media:8096
-          widget:
-            type: jellyfin
-            url: http://jellyfin.media:8096
-            key: ${JELLYFIN_KEY}
-            enableBlocks: true # optional, defaults to false
-            enableNowPlaying: true # optional, defaults to true
-            enableUser: true # optional, defaults to false
-            showEpisodeNumber: true # optional, defaults to false
-            expandOneStreamToTwoRows: false # optional, defaults to true
+          # widget:
+          #   type: jellyfin
+          #   url: http://jellyfin.media:8096
+          #   key: ${JELLYFIN_KEY}
+          #   enableBlocks: true # optional, defaults to false
+          #   enableNowPlaying: true # optional, defaults to true
+          #   enableUser: true # optional, defaults to false
+          #   showEpisodeNumber: true # optional, defaults to false
+          #   expandOneStreamToTwoRows: false # optional, defaults to true
       - Tofa:
-          icon: https://tofa.tv/logo.svg
+          icon: https://app.tofa.tv/icon-512.png
           href: https://tofa.ygnv.my.id
           description: Self-hosted media streaming server
           siteMonitor: http://tofa.media:33333
