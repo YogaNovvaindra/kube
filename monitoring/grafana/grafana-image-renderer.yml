@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: renderer
-          image: reg.ygnv.my.id/docker/grafana/grafana-image-renderer:v5.12.12
+          image: reg.ygnv.my.id/docker/grafana/grafana-image-renderer:v5.12.13
           imagePullPolicy: IfNotPresent
           ports:
             - name: http
