@@ -2045,7 +2045,7 @@
         "1h"
       ],
       "fiscalYearStartMonth": 0,
-      "from": "now-30d",
+      "from": "now-15d",
       "hideTimepicker": false,
       "timezone": "browser",
       "to": "now"
