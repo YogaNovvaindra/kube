@@ -35,7 +35,6 @@
       }
     ],
     "cursorSync": "Crosshair",
-    "description": "",
     "editable": true,
     "elements": {
       "panel-1": {
@@ -664,10 +663,11 @@
                     "desc": true,
                     "displayName": "RAM Usage"
                   }
-                ]
+                ],
+                "zebraStriping": false
               }
             },
-            "version": "13.1.1"
+            "version": "13.3.2"
           }
         }
       },
@@ -756,7 +756,7 @@
                 }
               }
             },
-            "version": "13.1.1"
+            "version": "13.3.2"
           }
         }
       },
@@ -1026,10 +1026,11 @@
                 },
                 "showUnfilled": true,
                 "sizing": "auto",
+                "textMode": "auto",
                 "valueMode": "color"
               }
             },
-            "version": "13.1.1"
+            "version": "13.3.2"
           }
         }
       },
@@ -1270,7 +1271,7 @@
                 }
               }
             },
-            "version": "13.1.1"
+            "version": "13.3.2"
           }
         }
       },
@@ -1330,6 +1331,7 @@
                 "showFieldSelector": false,
                 "showLabels": false,
                 "showLevel": true,
+                "showLogAttributes": true,
                 "showTime": false,
                 "sortOrder": "Descending",
                 "timestampResolution": "ms",
@@ -1337,7 +1339,7 @@
                 "wrapLogMessage": false
               }
             },
-            "version": "13.1.1"
+            "version": "13.3.2"
           }
         }
       }
@@ -1414,20 +1416,7 @@
         ]
       }
     },
-    "links": [
-      {
-        "asDropdown": false,
-        "icon": "external link",
-        "includeVars": false,
-        "keepTime": false,
-        "tags": [],
-        "targetBlank": true,
-        "title": "Source (GitHub)",
-        "tooltip": "View source file in repository",
-        "type": "link",
-        "url": "https://github.com/YogaNovvaindra/kube/blob/main/monitoring/grafana/dashboard/Server/docker-cadvisor-logs-multinode.json"
-      }
-    ],
+    "links": [],
     "liveNow": false,
     "preload": false,
     "tags": [
@@ -1542,10 +1531,10 @@
           "allowCustomValue": true,
           "current": {
             "text": [
-              "koba-labs"
+              "All"
             ],
             "value": [
-              "koba-labs"
+              "$__all"
             ]
           },
           "definition": "label_values(up{job=\"docker_cadvisor\",cluster=~\"$cluster\"}, instance)",
