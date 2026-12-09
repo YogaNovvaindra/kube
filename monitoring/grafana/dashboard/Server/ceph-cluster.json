@@ -114,7 +114,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -206,7 +206,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -290,7 +290,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -382,7 +382,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -474,7 +474,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -565,7 +565,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -652,7 +652,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -745,7 +745,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -837,7 +837,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -929,7 +929,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -1017,7 +1017,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -1105,7 +1105,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -1197,7 +1197,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -1289,7 +1289,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -1381,7 +1381,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -1471,7 +1471,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -1562,7 +1562,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -1862,7 +1862,7 @@
                 }
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -1972,7 +1972,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -2199,7 +2199,7 @@
                 }
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -2350,7 +2350,7 @@
                 }
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -2466,7 +2466,7 @@
                 }
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -2602,7 +2602,7 @@
                 }
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -2717,7 +2717,7 @@
                 }
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -2832,7 +2832,7 @@
                 }
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -2947,7 +2947,7 @@
                 }
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -3063,7 +3063,7 @@
                 }
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -3178,7 +3178,7 @@
                 "zebraStriping": false
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -3262,7 +3262,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -3381,30 +3381,6 @@
                   {
                     "matcher": {
                       "id": "byName",
-                      "options": "ceph_daemon"
-                    },
-                    "properties": [
-                      {
-                        "id": "custom.width",
-                        "value": 120
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byName",
-                      "options": "job"
-                    },
-                    "properties": [
-                      {
-                        "id": "custom.width",
-                        "value": 120
-                      }
-                    ]
-                  },
-                  {
-                    "matcher": {
-                      "id": "byName",
                       "options": "Value"
                     },
                     "properties": [
@@ -3419,6 +3395,45 @@
                         }
                       }
                     ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "job",
+                      "scope": "series"
+                    },
+                    "properties": [
+                      {
+                        "id": "custom.hideFrom.viz",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "platform",
+                      "scope": "series"
+                    },
+                    "properties": [
+                      {
+                        "id": "custom.hideFrom.viz",
+                        "value": true
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "instance",
+                      "scope": "series"
+                    },
+                    "properties": [
+                      {
+                        "id": "custom.hideFrom.viz",
+                        "value": true
+                      }
+                    ]
                   }
                 ]
               },
@@ -3428,7 +3443,7 @@
                 "zebraStriping": false
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -3543,7 +3558,7 @@
                 "zebraStriping": false
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -4277,7 +4292,7 @@
                 }
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -4369,7 +4384,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -4969,7 +4984,7 @@
                 }
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -5155,7 +5170,7 @@
                 }
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -5273,7 +5288,7 @@
                 }
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -5385,7 +5400,7 @@
                 }
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -5496,7 +5511,7 @@
                 }
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -5608,7 +5623,7 @@
                 }
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -5720,7 +5735,7 @@
                 }
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -5856,7 +5871,7 @@
                 }
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -6001,7 +6016,7 @@
                 }
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -6094,7 +6109,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -6635,7 +6650,7 @@
                 "textMode": "auto"
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -6722,7 +6737,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       },
@@ -6809,7 +6824,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.3.0"
+            "version": "13.3.2"
           }
         }
       }
