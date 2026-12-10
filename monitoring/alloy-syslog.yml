@@ -120,7 +120,7 @@ spec:
     spec:
       containers:
         - name: alloy
-          image: reg.ygnv.my.id/docker/grafana/alloy:v1.22.0
+          image: reg.ygnv.my.id/docker/grafana/alloy:v1.22.1
           imagePullPolicy: IfNotPresent
           args:
             - run
