@@ -20,7 +20,7 @@ spec:
         - operator: Exists
       containers:
         - name: x509-exporter
-          image: reg.ygnv.my.id/ghcr/enix/x509-certificate-exporter:4.2.5
+          image: reg.ygnv.my.id/ghcr/enix/x509-certificate-exporter:4.2.6
           imagePullPolicy: IfNotPresent
           securityContext:
             runAsUser: 0
