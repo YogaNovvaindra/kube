@@ -29,7 +29,7 @@ spec:
       containers:
         - name: tofa
           image: reg.ygnv.my.id/ghcr/tofatv/tofa:0.15.0
-          imagePullPolicy: Always
+          imagePullPolicy: IfNotPresent
           securityContext:
             privileged: true
           resources:
