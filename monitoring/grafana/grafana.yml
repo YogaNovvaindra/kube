@@ -45,7 +45,7 @@ spec:
     spec:
       containers:
         - name: grafana
-          image: reg.ygnv.my.id/docker/grafana/grafana:13.3.2
+          image: reg.ygnv.my.id/docker/grafana/grafana:13.4.0
           imagePullPolicy: IfNotPresent
           resources:
             requests:
