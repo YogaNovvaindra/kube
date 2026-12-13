@@ -45,6 +45,14 @@ spec:
           resources:
             requests:
               memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /-/health/ready/
+              port: 9000
+            initialDelaySeconds: 20
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
           volumeMounts:
             - mountPath: /media
               name: media-storage
