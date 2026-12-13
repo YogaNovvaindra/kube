@@ -168,7 +168,7 @@ spec:
             - name: GITOPS_ENABLED
               value: "true"
             - name: OTEL_EXPORTER_OTLP_ENDPOINT
-              value: ""
+              value: "http://tempo.monitoring.svc.cluster.local:4318"
             - name: OTEL_SERVICE_NAME
               value: "kubeseal-ui-api"
             - name: OTEL_SERVICE_VERSION

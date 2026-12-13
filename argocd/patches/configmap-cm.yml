@@ -17,3 +17,8 @@ data:
       - profile
       - email
       - groups
+  # OTLP tracing to Tempo
+  tracing.enabled: "true"
+  tracing.type: "otlp"
+  tracing.otlp.endpoint: "tempo.monitoring.svc.cluster.local:4317"
+  tracing.otlp.insecure: "true"
