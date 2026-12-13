@@ -22,6 +22,11 @@ data:
   GF_UNIFIED_ALERTING_HA_PEERS: "grafana-headless.monitoring.svc.cluster.local:9094"
   GF_TRACING_OPENTELEMETRY_OTLP_ADDRESS: "tempo.monitoring.svc.cluster.local:4317"
   GF_TRACING_OPENTELEMETRY_OTLP_PROPAGATION: "w3c"
+  # Installed before Grafana starts so every pod is self-contained. Only
+  # plugins not bundled in the image are listed. Unpinned entries auto-update
+  # on startup (plugins.preinstall_auto_update defaults to true) — pin with
+  # <id>@<version> for reproducible rollouts.
+  GF_PLUGINS_PREINSTALL_SYNC: "grafana-assistant-app,grafana-assistantonboarding-app,grafana-advisor-app,grafana-exploretraces-app,grafana-lokiexplore-app,grafana-metricsdrilldown-app,grafana-pyroscope-app,yesoreyeram-infinity-datasource,grafana-clock-panel"
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -70,6 +75,8 @@ spec:
               value: "$(POD_IP):9094"
             - name: GF_UNIFIED_STORAGE_ENABLE_SQLKV_BACKEND
               value: "true"
+            - name: GF_FEATURE_TOGGLES_ENABLE
+              value: "externalServiceAccounts"
           envFrom:
             - configMapRef:
                 name: grafana-env
@@ -79,6 +86,9 @@ spec:
                 name: grafana-db-cred
             - secretRef:
                 name: grafana-harbor-db-cred
+                optional: true
+            - secretRef:
+                name: grafana-assistant-cred
                 optional: true
           readinessProbe:
             httpGet:
@@ -95,6 +105,8 @@ spec:
               mountPath: /etc/grafana/provisioning/alerting
             - name: grafana-data
               mountPath: /var/lib/grafana
+            - name: grafana-plugins-provisioning
+              mountPath: /etc/grafana/provisioning/plugins
             - name: grafana-search-index
               mountPath: /var/lib/grafana/unified-search
       volumes:
@@ -160,9 +172,10 @@ spec:
                     - key: alerts-policies.yaml
                       path: alerts-policies.yaml
         - name: grafana-data
-          hostPath:
-            path: /mnt/cephfs/docker/monitoring/grafana
-            type: Directory
+          emptyDir: {}
+        - name: grafana-plugins-provisioning
+          configMap:
+            name: grafana-plugins
         - name: grafana-search-index
           emptyDir: {}
 ---

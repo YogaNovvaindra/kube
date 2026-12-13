@@ -76,8 +76,10 @@ Metrics are collected from various sources using dedicated exporters:
 - **`fluent-events`** (Deployment): Consumes Kubernetes API events via `kubernetes_events` input, ships to Loki
 
 ### Grafana — Visualization
-- **Image**: `grafana/grafana:13.0.2`
+- **Image**: `grafana/grafana:13.4.0`
+- **State**: Postgres is the only persistent store; `/var/lib/grafana` is an `emptyDir`. Non-bundled plugins (Assistant, Explore drilldown apps, Infinity, clock panel) are installed on startup via `GF_PLUGINS_PREINSTALL_SYNC`; legacy SQLite DBs were moved to `/mnt/cephfs/docker/monitoring/grafana-backups`.
 - **Sidecar**: `grafana-image-renderer:v5.8.8` on port `8081` for panel screenshots
+- **Assistant**: `grafana-assistant-app` plugin (hybrid mode, backed by a Grafana Cloud stack); credentials in the `grafana-assistant-cred` Secret, app config provisioned from [`grafana/grafana-plugins.yml`](grafana/grafana-plugins.yml)
 - **Auth**: Authentik OAuth2 SSO (`auth.ygnv.my.id`)
 - **Alerts**: 68 provisioned rules in 21 evaluation groups, organized by Infrastructure, Kubernetes, Storage, Network, Applications, and Databases
 - **Ingress**: `grafana.ygnv.my.id`
