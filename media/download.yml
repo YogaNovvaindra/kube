@@ -27,7 +27,7 @@ spec:
       containers:
         - name: transmission
           image: linuxserver/transmission:latest
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Always
           resources:
             requests:
               memory: 128Mi

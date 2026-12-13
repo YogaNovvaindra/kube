@@ -8,6 +8,7 @@ spec:
       containers:
         - name: reloader-reloader
           image: reg.ygnv.my.id/ghcr/stakater/reloader:v1.4.25
+          imagePullPolicy: IfNotPresent
           args:
             - "--auto-reload-all=true"
             - "--reload-on-create=true"

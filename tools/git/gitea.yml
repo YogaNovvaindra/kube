@@ -167,7 +167,7 @@ spec:
           containers:
             - name: gitea-mirror
               image: jaedle/mirror-to-gitea:latest
-              imagePullPolicy: Always
+              imagePullPolicy: IfNotPresent
               resources:
                 requests:
                   memory: 64Mi
@@ -219,7 +219,7 @@ spec:
           containers:
             - name: gitea-mirror-kubeseal-ui
               image: jaedle/mirror-to-gitea:latest
-              imagePullPolicy: Always
+              imagePullPolicy: IfNotPresent
               resources:
                 requests:
                   memory: 64Mi
@@ -268,7 +268,7 @@ spec:
           containers:
             - name: gitea-mirror-pamawas
               image: jaedle/mirror-to-gitea:latest
-              imagePullPolicy: Always
+              imagePullPolicy: IfNotPresent
               resources:
                 requests:
                   memory: 64Mi

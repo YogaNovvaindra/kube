@@ -26,7 +26,7 @@ spec:
       containers:
       - name: vert
         image: ghcr.io/vert-sh/vert:latest
-        imagePullPolicy: IfNotPresent
+        imagePullPolicy: Always
         resources:
           requests:
             memory: 32Mi

@@ -31,7 +31,7 @@ spec:
       containers:
       - name: repocket
         image: repocket/repocket:latest
-        imagePullPolicy: IfNotPresent
+        imagePullPolicy: Always
         resources:
           requests:
             memory: 32Mi
@@ -75,7 +75,7 @@ spec:
       containers:
       - name: honeygain
         image: honeygain/honeygain:latest
-        imagePullPolicy: IfNotPresent
+        imagePullPolicy: Always
         resources:
           requests:
             memory: 32Mi
@@ -133,7 +133,7 @@ spec:
       containers:
       - name: pawns
         image: iproyal/pawns-cli:latest
-        imagePullPolicy: IfNotPresent
+        imagePullPolicy: Always
         resources:
           requests:
             memory: 32Mi
@@ -187,7 +187,7 @@ spec:
       containers:
       - name: antgain
         image: pinors/antgain-cli:latest
-        imagePullPolicy: IfNotPresent
+        imagePullPolicy: Always
         resources:
           requests:
             memory: 32Mi
@@ -230,7 +230,7 @@ spec:
       containers:
       - name: proxyrack-pop
         image: proxyrack/pop:latest
-        imagePullPolicy: IfNotPresent
+        imagePullPolicy: Always
         resources:
           requests:
             memory: 32Mi

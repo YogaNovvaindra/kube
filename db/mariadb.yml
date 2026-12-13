@@ -70,6 +70,7 @@ spec:
               mountPath: /var/lib/mysql
         - name: mysqld-exporter
           image: prom/mysqld-exporter:v0.21.0
+          imagePullPolicy: IfNotPresent
           args:
             - "--mysqld.username=$(MYSQL_USER)"
             - "--mysqld.address=localhost:3306"

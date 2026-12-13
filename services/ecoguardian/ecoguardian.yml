@@ -28,7 +28,7 @@ spec:
       containers:
         - name: ecoguardian
           image: ghcr.io/yoganovvaindra/ecoguardian-web:latest
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Always
           resources:
             requests:
               memory: 128Mi

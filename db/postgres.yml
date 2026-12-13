@@ -85,6 +85,7 @@ spec:
             timeoutSeconds: 60
         - name: postgres-exporter
           image: prometheuscommunity/postgres-exporter:v0.21.1
+          imagePullPolicy: IfNotPresent
           args:
             - "--auto-discover-databases"
             - "--collector.stat_statements"

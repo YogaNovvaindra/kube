@@ -70,10 +70,10 @@ data:
     limits_config:
       volume_enabled: true
       max_query_series: 100000
-      max_query_lookback: 168h
-      retention_period: 168h
+      max_query_lookback: 336h
+      retention_period: 336h
       reject_old_samples: true
-      reject_old_samples_max_age: 168h
+      reject_old_samples_max_age: 336h
       ingestion_rate_mb: 20
       ingestion_burst_size_mb: 40
       max_line_size: 512000 # 512KB

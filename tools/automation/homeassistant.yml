@@ -24,7 +24,7 @@ spec:
       containers:
         - name: homeassistant
           image: reg.ygnv.my.id/docker/linuxserver/homeassistant:2026.12.2
-          imagePullPolicy: Always
+          imagePullPolicy: IfNotPresent
           securityContext:
             capabilities:
               add:

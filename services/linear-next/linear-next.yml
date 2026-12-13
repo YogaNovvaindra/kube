@@ -30,7 +30,7 @@ spec:
       containers:
         - name: linear-next
           image: yoganovaindra/linear-next:latest
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Always
           ports:
             - containerPort: 3000
           env:

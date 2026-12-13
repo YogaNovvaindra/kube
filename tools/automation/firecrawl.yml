@@ -119,7 +119,7 @@ spec:
       containers:
       - name: playwright
         image: ghcr.io/firecrawl/playwright-service:latest
-        imagePullPolicy: IfNotPresent
+        imagePullPolicy: Always
         env:
         - name: PORT
           value: "3000"

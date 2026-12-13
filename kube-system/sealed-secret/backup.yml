@@ -15,6 +15,7 @@ spec:
           containers:
             - name: sealed-secrets-backup
               image: reg.ygnv.my.id/docker/alpine/kubectl:1.37.4
+              imagePullPolicy: IfNotPresent
               command:
                 - /bin/sh
                 - -c

@@ -27,7 +27,7 @@ spec:
         kubernetes.io/disk: hdd
       containers:
       - image: atdr.meo.ws/archiveteam/warrior-dockerfile:latest
-        imagePullPolicy: IfNotPresent
+        imagePullPolicy: Always
         name: warrior
         resources: 
           requests:

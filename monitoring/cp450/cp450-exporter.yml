@@ -24,7 +24,7 @@ spec:
       containers:
         - name: cp450-exporter
           image: ghcr.io/yoganovvaindra/cp450-exporter:dev
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Always
           ports:
             - name: metrics
               containerPort: 9817
