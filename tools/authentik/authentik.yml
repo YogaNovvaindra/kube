@@ -6,6 +6,11 @@ metadata:
 data:
   AUTHENTIK_POSTGRESQL__HOST: "postgres.db.svc.cluster.local"
   AUTHENTIK_REDIS__HOST: "valkey.db.svc.cluster.local"
+  # OTLP tracing to Tempo (HTTP exporter; appends /v1/traces)
+  AUTHENTIK_ERROR_REPORTING__ENABLED: "true"
+  AUTHENTIK_ERROR_REPORTING__OTEL_ENDPOINT: "http://tempo.monitoring.svc.cluster.local:4318"
+  AUTHENTIK_ERROR_REPORTING__SAMPLE_RATE: "1.0"
+  AUTHENTIK_ERROR_REPORTING__ENVIRONMENT: "homelab"
 ---
 apiVersion: apps/v1
 kind: Deployment
