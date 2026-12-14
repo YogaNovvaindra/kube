@@ -14,7 +14,7 @@ data:
         url: http://tempo:3200
         basicAuth: false
         isDefault: false
-        version: 2
+        version: 3
         editable: false
         apiVersion: 1
         uid: tempo
@@ -22,6 +22,8 @@ data:
           httpMethod: GET
           nodeGraph:
             enabled: true
+          serviceMap:
+            datasourceUid: prometheus
       - name: Prometheus
         type: prometheus
         access: proxy
