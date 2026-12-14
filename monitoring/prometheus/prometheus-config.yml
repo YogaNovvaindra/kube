@@ -479,11 +479,11 @@ data:
         kubernetes_sd_configs:
           - role: pod
             namespaces:
-              names: [db]
+              names: [db, immich]
         relabel_configs:
           - source_labels: [__meta_kubernetes_pod_label_app]
             action: keep
-            regex: postgres
+            regex: postgres|db
           - source_labels: [__meta_kubernetes_pod_ip]
             target_label: __address__
             replacement: $1:9187
