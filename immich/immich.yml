@@ -334,7 +334,7 @@ spec:
             - name: db-data
               mountPath: /var/lib/postgresql
         - name: postgres-exporter
-          image: reg.ygnv.my.id/docker/prometheus/postgres-exporter:v0.21.1
+          image: reg.ygnv.my.id/docker/prometheuscommunity/postgres-exporter:v0.21.1
           imagePullPolicy: IfNotPresent
           args:
             - "--auto-discover-databases"
