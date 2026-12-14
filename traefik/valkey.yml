@@ -25,6 +25,12 @@ spec:
             memory: 32Mi
         ports:
         - containerPort: 6379
+        readinessProbe:
+          tcpSocket:
+            port: 6379
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          failureThreshold: 3
         volumeMounts:
         - name: valkey-data
           mountPath: /data

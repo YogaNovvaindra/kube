@@ -221,6 +221,12 @@ spec:
                   key: sqlpass
             - name: TZ
               value: "Asia/Jakarta"
+          readinessProbe:
+            exec:
+              command: ["sh", "-c", "mysqladmin ping -u root -p${MYSQL_ROOT_PASSWORD} --protocol=socket"]
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            failureThreshold: 3
           volumeMounts:
             - name: ghostdb-data
               mountPath: /var/lib/mysql

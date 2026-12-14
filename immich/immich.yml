@@ -244,6 +244,12 @@ spec:
               memory: 32Mi
           ports:
             - containerPort: 6379
+          readinessProbe:
+            tcpSocket:
+              port: 6379
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            failureThreshold: 3
           volumeMounts:
             - name: valkey-data
               mountPath: /data
@@ -330,6 +336,12 @@ spec:
                   - "sh"
                   - "-c"
                   - 'until HBA=$(find /var/lib/postgresql -name pg_hba.conf 2>/dev/null | head -n 1) && [ -n "$HBA" ]; do sleep 2; done; grep -q "host replication all 0.0.0.0/0 scram-sha-256" "$HBA" || echo "host replication all 0.0.0.0/0 scram-sha-256" >> "$HBA"; su - postgres -c "pg_ctl reload -D $(dirname $HBA)" || true'
+          readinessProbe:
+            exec:
+              command: ["sh", "-c", "pg_isready -U $POSTGRES_USER -d $POSTGRES_DB"]
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 60
           volumeMounts:
             - name: db-data
               mountPath: /var/lib/postgresql
