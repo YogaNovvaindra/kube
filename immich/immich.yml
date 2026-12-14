@@ -290,6 +290,12 @@ spec:
         - name: db
           image: reg.ygnv.my.id/ghcr/immich-app/postgres:19-vectorchord1.5.0
           imagePullPolicy: IfNotPresent
+          args:
+            - "postgres"
+            - "-c"
+            - "config_file=/etc/postgresql/postgresql.conf"
+            - "-c"
+            - "shared_preload_libraries=vchord.so,pg_stat_statements"
           resources:
             requests:
               memory: 512Mi
@@ -327,6 +333,27 @@ spec:
           volumeMounts:
             - name: db-data
               mountPath: /var/lib/postgresql
+        - name: postgres-exporter
+          image: reg.ygnv.my.id/docker/prometheus/postgres-exporter:v0.21.1
+          imagePullPolicy: IfNotPresent
+          args:
+            - "--auto-discover-databases"
+            - "--collector.stat_statements"
+          ports:
+            - containerPort: 9187
+          env:
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: db-cred
+                  key: username
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: db-cred
+                  key: password
+            - name: DATA_SOURCE_NAME
+              value: "postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@localhost:5432/postgres?sslmode=disable"
       volumes:
         - name: db-data
           persistentVolumeClaim:
@@ -341,6 +368,11 @@ spec:
   selector:
     app: db
   ports:
-    - protocol: TCP
+    - name: postgres
+      protocol: TCP
       port: 5432
       targetPort: 5432
+    - name: metrics
+      protocol: TCP
+      port: 9187
+      targetPort: 9187
