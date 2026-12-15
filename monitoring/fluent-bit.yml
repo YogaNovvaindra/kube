@@ -160,7 +160,7 @@ spec:
       serviceAccountName: fluent-bit
       containers:
         - name: fluent-logs
-          image: reg.ygnv.my.id/docker/fluent/fluent-bit:5.2.1
+          image: reg.ygnv.my.id/docker/fluent/fluent-bit:5.2.2
           imagePullPolicy: IfNotPresent
           resources:
             requests:
@@ -220,7 +220,7 @@ spec:
       serviceAccountName: fluent-bit
       containers:
         - name: fluent-events
-          image: reg.ygnv.my.id/docker/fluent/fluent-bit:5.2.1
+          image: reg.ygnv.my.id/docker/fluent/fluent-bit:5.2.2
           imagePullPolicy: IfNotPresent
           resources:
             requests:
