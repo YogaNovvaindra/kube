@@ -22,7 +22,7 @@ spec:
       terminationGracePeriodSeconds: 10
       containers:
         - name: postgres
-          image: pgautoupgrade/pgautoupgrade:debian@sha256:46839dcf92589a35a5b37b78231cc06e04080a1904c9ddb8ad26050e5c5e7bc9
+          image: pgautoupgrade/pgautoupgrade:debian@sha256:ac2221d456b4bdc2a37fd7e206feb0a704af150df542830f7e2ee8f19d22ff0c
           imagePullPolicy: IfNotPresent
           # command:
           #   - "sh"
