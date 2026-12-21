@@ -37,7 +37,7 @@ spec:
       dnsPolicy: ClusterFirstWithHostNet
       containers:
         - name: esphome
-          image: reg.ygnv.my.id/ghcr/esphome/esphome:2026.12.1
+          image: reg.ygnv.my.id/ghcr/esphome/esphome:2026.12.2
           imagePullPolicy: IfNotPresent
           resources:
             requests:
