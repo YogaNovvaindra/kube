@@ -165,6 +165,8 @@ spec:
           volumeMounts:
             - name: config-volume
               mountPath: /config
+            - name: cache-volume
+              mountPath: /cache
             # Add device mounts for OpenVINO
             - mountPath: /dev/dri
               name: dri-device
@@ -174,6 +176,9 @@ spec:
         - name: config-volume
           persistentVolumeClaim:
             claimName: immich-config-pvc
+        - name: cache-volume
+          persistentVolumeClaim:
+            claimName: immich-cache-pvc
         - name: dri-device
           hostPath:
             path: /dev/dri
