@@ -84,6 +84,7 @@
                 "showFieldSelector": false,
                 "showLabels": false,
                 "showLevel": true,
+                "showLogAttributes": true,
                 "showTime": true,
                 "sortOrder": "Descending",
                 "timestampResolution": "ms",
@@ -91,7 +92,7 @@
                 "wrapLogMessage": true
               }
             },
-            "version": "13.1.1"
+            "version": "13.4.0"
           }
         }
       },
@@ -430,15 +431,17 @@
                 "cellHeight": "sm",
                 "enablePagination": false,
                 "showHeader": true,
+                "showRowNumbers": false,
                 "sortBy": [
                   {
                     "desc": true,
                     "displayName": "Time"
                   }
-                ]
+                ],
+                "zebraStriping": false
               }
             },
-            "version": "13.1.1"
+            "version": "13.4.0"
           }
         }
       },
@@ -462,9 +465,9 @@
                       "spec": {
                         "direction": "backward",
                         "editorMode": "code",
-                        "expr": "sum(count_over_time({job=\"adguard_querylogs\"} | json | IP=~\"$client_ip\" | Upstream=~\"$upstream\" [$__interval]))",
+                        "expr": "sum(count_over_time({job=\"adguard_querylogs\"} | json | IP=~\"$client_ip\" | Upstream=~\"$upstream\" [$__range]))",
                         "legendFormat": "Total",
-                        "queryType": "range"
+                        "queryType": "instant"
                       },
                       "version": "v0"
                     },
@@ -520,7 +523,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.1.1"
+            "version": "13.4.0"
           }
         }
       },
@@ -711,7 +714,7 @@
                 }
               }
             },
-            "version": "13.1.1"
+            "version": "13.4.0"
           }
         }
       },
@@ -793,6 +796,7 @@
                   "le": 1e-9
                 },
                 "legend": {
+                  "placement": "bottom",
                   "show": true
                 },
                 "rowsFrame": {
@@ -810,7 +814,7 @@
                 }
               }
             },
-            "version": "13.1.1"
+            "version": "13.4.0"
           }
         }
       },
@@ -1108,15 +1112,17 @@
                 "cellHeight": "sm",
                 "enablePagination": false,
                 "showHeader": true,
+                "showRowNumbers": false,
                 "sortBy": [
                   {
                     "desc": true,
                     "displayName": "Latency (ms)"
                   }
-                ]
+                ],
+                "zebraStriping": false
               }
             },
-            "version": "13.1.1"
+            "version": "13.4.0"
           }
         }
       },
@@ -1233,7 +1239,7 @@
                 }
               }
             },
-            "version": "13.1.1"
+            "version": "13.4.0"
           }
         }
       },
@@ -1257,7 +1263,7 @@
                       "spec": {
                         "direction": "backward",
                         "editorMode": "code",
-                        "expr": "sum(count_over_time({job=\"adguard_querylogs\"} | json | IP=~\"$client_ip\" | Upstream=~\"$upstream\" [$__interval]))",
+                        "expr": "sum(count_over_time({job=\"adguard_querylogs\"} | json | IP=~\"$client_ip\" | Upstream=~\"$upstream\" [1m]))",
                         "legendFormat": "QPM",
                         "queryType": "range"
                       },
@@ -1354,7 +1360,7 @@
                 }
               }
             },
-            "version": "13.1.1"
+            "version": "13.4.0"
           }
         }
       },
@@ -1441,7 +1447,7 @@
                 }
               }
             },
-            "version": "13.1.1"
+            "version": "13.4.0"
           }
         }
       },
@@ -1465,7 +1471,7 @@
                       "spec": {
                         "direction": "backward",
                         "editorMode": "code",
-                        "expr": "sum by (proto) (count_over_time({job=\"adguard_querylogs\"} | json | IP=~\"$client_ip\" | Upstream=~\"$upstream\" | Upstream=~\"(tls|quic|https)://.*\" | regexp \"(?P\u003cproto\u003etls|quic|https)://.*\" [$__interval]))",
+                        "expr": "sum by (proto) (count_over_time({job=\"adguard_querylogs\"} |~ \"(tls|quic|https)://\" | json | IP=~\"$client_ip\" | Upstream=~\"$upstream\" | Upstream=~\"(tls|quic|https)://.*\" | regexp \"(?P\u003cproto\u003etls|quic|https)://.*\" [$__interval]))",
                         "legendFormat": "{{proto}}",
                         "queryType": "range"
                       },
@@ -1607,7 +1613,7 @@
                 }
               }
             },
-            "version": "13.1.1"
+            "version": "13.4.0"
           }
         }
       },
@@ -1749,7 +1755,7 @@
                 }
               }
             },
-            "version": "13.1.1"
+            "version": "13.4.0"
           }
         }
       },
@@ -1795,7 +1801,7 @@
                       "spec": {
                         "direction": "backward",
                         "editorMode": "code",
-                        "expr": "sum(count_over_time({job=\"adguard_querylogs\"} |~ \"IsFiltered\" | json | IP=~\"$client_ip\" [$__interval]))",
+                        "expr": "sum(count_over_time({job=\"adguard_querylogs\"} |= \"IsFiltered\" | json | Result_IsFiltered=\"true\" | IP=~\"$client_ip\" [$__interval]))",
                         "legendFormat": "Blocked",
                         "queryType": "range"
                       },
@@ -1923,7 +1929,7 @@
                 }
               }
             },
-            "version": "13.1.1"
+            "version": "13.4.0"
           }
         }
       },
@@ -1947,9 +1953,9 @@
                       "spec": {
                         "direction": "backward",
                         "editorMode": "code",
-                        "expr": "sum(count_over_time({job=\"adguard_querylogs\"} | json | IP=~\"$client_ip\" | Upstream=~\"$upstream\" | Cached=\"true\" [$__interval])) / sum(count_over_time({job=\"adguard_querylogs\"} | json | IP=~\"$client_ip\" | Upstream=~\"$upstream\" [$__interval])) * 100",
+                        "expr": "sum(count_over_time({job=\"adguard_querylogs\"} | json | IP=~\"$client_ip\" | Upstream=~\"$upstream\" | Cached=\"true\" [$__range])) / sum(count_over_time({job=\"adguard_querylogs\"} | json | IP=~\"$client_ip\" | Upstream=~\"$upstream\" [$__range])) * 100",
                         "legendFormat": "",
-                        "queryType": "range"
+                        "queryType": "instant"
                       },
                       "version": "v0"
                     },
@@ -2015,7 +2021,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.1.1"
+            "version": "13.4.0"
           }
         }
       },
@@ -2139,15 +2145,17 @@
               "options": {
                 "cellHeight": "sm",
                 "showHeader": true,
+                "showRowNumbers": false,
                 "sortBy": [
                   {
                     "desc": true,
                     "displayName": "Count"
                   }
-                ]
+                ],
+                "zebraStriping": false
               }
             },
-            "version": "13.1.1"
+            "version": "13.4.0"
           }
         }
       },
@@ -2233,7 +2241,7 @@
                 }
               }
             },
-            "version": "13.1.1"
+            "version": "13.4.0"
           }
         }
       },
@@ -2330,7 +2338,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.1.1"
+            "version": "13.4.0"
           }
         }
       },
@@ -2354,7 +2362,7 @@
                       "spec": {
                         "direction": "backward",
                         "editorMode": "code",
-                        "expr": "topk(25, sum by (QH) (count_over_time({job=\"adguard_querylogs\"} |~ \"IsFiltered\" | json | IP=~\"$client_ip\" [$__interval])))",
+                        "expr": "topk(25, sum by (QH) (count_over_time({job=\"adguard_querylogs\"} |= \"IsFiltered\" | json | Result_IsFiltered=\"true\" | IP=~\"$client_ip\" [$__interval])))",
                         "legendFormat": "{{QH}}",
                         "queryType": "range"
                       },
@@ -2454,15 +2462,17 @@
               "options": {
                 "cellHeight": "sm",
                 "showHeader": true,
+                "showRowNumbers": false,
                 "sortBy": [
                   {
                     "desc": true,
                     "displayName": "Count"
                   }
-                ]
+                ],
+                "zebraStriping": false
               }
             },
-            "version": "13.1.1"
+            "version": "13.4.0"
           }
         }
       },
@@ -2486,7 +2496,7 @@
                       "spec": {
                         "direction": "backward",
                         "editorMode": "code",
-                        "expr": "sum by (filter_id) (count_over_time({job=\"adguard_querylogs\"} |~ \"IsFiltered\" | regexp \"FilterListID.:(?P\u003cfilter_id\u003e[0-9]+)\" [$__interval]))",
+                        "expr": "sum by (filter_id) (count_over_time({job=\"adguard_querylogs\"} |= \"IsFiltered\" | json | Result_IsFiltered=\"true\" | IP=~\"$client_ip\" | regexp \"FilterListID.:(?P\u003cfilter_id\u003e[0-9]+)\" [$__interval]))",
                         "legendFormat": "List {{filter_id}}",
                         "queryType": "range"
                       },
@@ -2552,7 +2562,7 @@
                 }
               }
             },
-            "version": "13.1.1"
+            "version": "13.4.0"
           }
         }
       },
@@ -2576,8 +2586,8 @@
                       "spec": {
                         "direction": "backward",
                         "editorMode": "code",
-                        "expr": "sum(count_over_time({job=\"adguard_querylogs\"} |~ \"IsFiltered\" | json | IP=~\"$client_ip\" [$__interval]))",
-                        "queryType": "range"
+                        "expr": "sum(count_over_time({job=\"adguard_querylogs\"} |= \"IsFiltered\" | json | Result_IsFiltered=\"true\" | IP=~\"$client_ip\" [$__range]))",
+                        "queryType": "instant"
                       },
                       "version": "v0"
                     },
@@ -2633,7 +2643,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.1.1"
+            "version": "13.4.0"
           }
         }
       },
@@ -2720,7 +2730,7 @@
                 }
               }
             },
-            "version": "13.1.1"
+            "version": "13.4.0"
           }
         }
       },
@@ -2842,7 +2852,7 @@
                 }
               }
             },
-            "version": "13.1.1"
+            "version": "13.4.0"
           }
         }
       },
@@ -3001,7 +3011,7 @@
                 }
               }
             },
-            "version": "13.1.1"
+            "version": "13.4.0"
           }
         }
       },
@@ -3025,8 +3035,8 @@
                       "spec": {
                         "direction": "backward",
                         "editorMode": "code",
-                        "expr": "sum(count_over_time({job=\"adguard_querylogs\"} |~ \"IsFiltered\" | json | IP=~\"$client_ip\" [$__interval])) / sum(count_over_time({job=\"adguard_querylogs\"} | json | IP=~\"$client_ip\" | Upstream=~\"$upstream\" [$__interval])) * 100",
-                        "queryType": "range"
+                        "expr": "sum(count_over_time({job=\"adguard_querylogs\"} |= \"IsFiltered\" | json | Result_IsFiltered=\"true\" | IP=~\"$client_ip\" [$__range])) / sum(count_over_time({job=\"adguard_querylogs\"} | json | IP=~\"$client_ip\" [$__range])) * 100",
+                        "queryType": "instant"
                       },
                       "version": "v0"
                     },
@@ -3092,7 +3102,7 @@
                 "wideLayout": true
               }
             },
-            "version": "13.1.1"
+            "version": "13.4.0"
           }
         }
       }
@@ -3196,7 +3206,7 @@
           {
             "kind": "RowsLayoutRow",
             "spec": {
-              "collapse": false,
+              "collapse": true,
               "layout": {
                 "kind": "GridLayout",
                 "spec": {
@@ -3368,7 +3378,7 @@
           {
             "kind": "RowsLayoutRow",
             "spec": {
-              "collapse": false,
+              "collapse": true,
               "layout": {
                 "kind": "GridLayout",
                 "spec": {
