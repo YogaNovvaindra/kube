@@ -27,6 +27,7 @@
       }
     ],
     "cursorSync": "Crosshair",
+    "description": "AdGuard Home DNS overview: query volume, blocking, cache efficiency, latency, upstream resolvers and per-client activity. Metrics from Prometheus, query logs from Loki.",
     "editable": true,
     "elements": {
       "panel-11": {
@@ -3166,7 +3167,7 @@
                           "name": "panel-8"
                         },
                         "height": 4,
-                        "width": 4,
+                        "width": 3,
                         "x": 11,
                         "y": 0
                       }
@@ -3180,7 +3181,7 @@
                         },
                         "height": 4,
                         "width": 6,
-                        "x": 15,
+                        "x": 14,
                         "y": 0
                       }
                     },
@@ -3192,8 +3193,8 @@
                           "name": "panel-4"
                         },
                         "height": 4,
-                        "width": 3,
-                        "x": 21,
+                        "width": 4,
+                        "x": 20,
                         "y": 0
                       }
                     }
