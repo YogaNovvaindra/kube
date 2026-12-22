@@ -71,6 +71,8 @@ spec:
               readOnly: true
             - name: libraries-volume
               mountPath: /libraries
+            - name: cache-volume
+              mountPath: /cache
             # Add device mounts
             - mountPath: /dev/dri
               name: dri-device
@@ -88,6 +90,9 @@ spec:
         - name: photos-volume
           persistentVolumeClaim:
             claimName: immich-photos-pvc
+        - name: cache-volume
+          persistentVolumeClaim:
+            claimName: immich-cache-pvc
         - name: pictures-volume
           hostPath:
             path: /mnt/cephfs/data/Pictures
