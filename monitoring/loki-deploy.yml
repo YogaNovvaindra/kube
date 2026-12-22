@@ -124,7 +124,7 @@ spec:
           resources:
             requests:
               cpu: 200m
-              memory: 512Mi
+              memory: 1Gi
           args:
             - -config.file=/etc/loki/loki.yml
             - -log.level=warn

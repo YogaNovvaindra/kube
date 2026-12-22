@@ -69,7 +69,7 @@ spec:
           imagePullPolicy: IfNotPresent
           resources:
             requests:
-              memory: 64Mi
+              memory: 128Mi
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -97,4 +97,4 @@ spec:
           imagePullPolicy: IfNotPresent
           resources:
             requests:
-              memory: 256Mi
+              memory: 512Mi

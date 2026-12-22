@@ -74,7 +74,7 @@ core:
   existingSecret: "harbor-cred"
   resources:
     requests:
-      memory: 64Mi
+      memory: 128Mi
 
   # TLS certificate and private key for token encryption/decryption.
   secretName: "harbor-token-cred"
@@ -93,7 +93,7 @@ jobservice:
   existingSecretKey: "JOBSERVICE_SECRET"
   resources:
     requests:
-      memory: 64Mi
+      memory: 128Mi
 
 # Registry Component Configuration
 registry:
@@ -118,7 +118,7 @@ trivy:
   timeout: 10m
   resources:
     requests:
-      memory: 256Mi
+      memory: 1Gi
 
 # Exporter Configuration
 exporter:

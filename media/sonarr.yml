@@ -27,7 +27,7 @@ spec:
           imagePullPolicy: IfNotPresent
           resources:
             requests:
-              memory: 256Mi
+              memory: 1Gi
           ports:
             - containerPort: 8989
           env:

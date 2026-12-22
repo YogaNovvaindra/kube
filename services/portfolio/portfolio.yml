@@ -24,7 +24,7 @@ spec:
           resources:
             requests:
               cpu: 500m
-              memory: 64Mi
+              memory: 128Mi
           ports:
             - containerPort: 3000
           env:

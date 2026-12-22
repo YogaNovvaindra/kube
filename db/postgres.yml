@@ -49,7 +49,7 @@ spec:
             - "max_slot_wal_keep_size=10GB"
           resources:
             requests:
-              memory: 256Mi
+              memory: 512Mi
           env:
             - name: POSTGRES_USER
               valueFrom:

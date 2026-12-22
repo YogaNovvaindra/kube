@@ -164,7 +164,7 @@ spec:
           imagePullPolicy: IfNotPresent
           resources:
             requests:
-              memory: 32Mi
+              memory: 64Mi
           env:
             - name: NODE_NAME
               valueFrom:

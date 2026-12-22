@@ -32,7 +32,7 @@ spec:
                 - NET_RAW
           resources:
             requests:
-              memory: 512Mi
+              memory: 1Gi
           env:
             - name: PUID
               value: "1000"

@@ -97,7 +97,7 @@ spec:
               name: tempo-wal
           resources:
             requests:
-              memory: 512Mi
+              memory: 1Gi
               cpu: 100m
       volumes:
         - name: tempo-config
