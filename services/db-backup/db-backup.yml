@@ -11,16 +11,25 @@ data:
     set -eo pipefail
     set -o errtrace
 
-    if ! command -v curl >/dev/null 2>&1 || ! command -v gzip >/dev/null 2>&1; then
-      microdnf install -y curl gzip || true
+    if ! command -v curl >/dev/null 2>&1 || ! command -v jq >/dev/null 2>&1 || ! command -v gzip >/dev/null 2>&1; then
+      microdnf install -y curl jq gzip || true
     fi
 
     discord_notify() {
-      local status="$1"; local title="$2"; local description="$3"
-      local color=$([ "$status" = "SUCCESS" ] && echo 3066993 || echo 15158332)
+      local status="$1"
+      local title="$2"
+      local description="$3"
+      local color
+      color=$([ "$status" = "SUCCESS" ] && echo 3066993 || echo 15158332)
+      local payload
+      payload=$(jq -n \
+        --arg title "$title" \
+        --arg description "$(printf '%b' "$description")" \
+        --argjson color "$color" \
+        '{embeds: [{title: $title, description: $description, color: $color}]}')
       curl -sSL -H "Content-Type: application/json" \
         -X POST "$DISCORD_WEBHOOK_URL" \
-        -d "{\"embeds\":[{\"title\":\"$title\",\"description\":\"$description\",\"color\":$color}]}"
+        --data-binary "$payload"
     }
 
     TS_INIT=$(date +"%Y-%m-%d %H:%M:%S")
@@ -83,14 +92,25 @@ data:
   ghostdb-snapshot.sh: |
     #!/bin/sh
     set -euo pipefail
-    apk add --no-cache curl zip
+    if ! command -v curl >/dev/null 2>&1 || ! command -v jq >/dev/null 2>&1 || ! command -v zip >/dev/null 2>&1; then
+      apk add --no-cache curl jq zip
+    fi
 
-    discord_notify(){
-      local status="$1"; local title="$2"; local description="$3"
-      local color=$([ "$status" = "SUCCESS" ] && echo 3066993 || echo 15158332)
+    discord_notify() {
+      local status="$1"
+      local title="$2"
+      local description="$3"
+      local color
+      color=$([ "$status" = "SUCCESS" ] && echo 3066993 || echo 15158332)
+      local payload
+      payload=$(jq -n \
+        --arg title "$title" \
+        --arg description "$(printf '%b' "$description")" \
+        --argjson color "$color" \
+        '{embeds: [{title: $title, description: $description, color: $color}]}')
       curl -sSL -H "Content-Type: application/json" \
         -X POST "$DISCORD_WEBHOOK_URL" \
-        -d "{\"embeds\":[{\"title\":\"$title\",\"description\":\"$description\",\"color\":$color}]}"
+        --data-binary "$payload"
     }
 
     TS_INIT=$(date +"%Y-%m-%d %H:%M:%S")
@@ -252,16 +272,25 @@ data:
     set -euo pipefail
     
     # Install required tools if missing
-    if ! command -v curl >/dev/null 2>&1 || ! command -v gzip >/dev/null 2>&1; then
-      microdnf install -y curl gzip || true
+    if ! command -v curl >/dev/null 2>&1 || ! command -v jq >/dev/null 2>&1 || ! command -v gzip >/dev/null 2>&1; then
+      microdnf install -y curl jq gzip || true
     fi
     
     discord_notify() {
-      local status="$1"; local title="$2"; local description="$3"
-      local color=$([ "$status" = "SUCCESS" ] && echo 3066993 || echo 15158332)
+      local status="$1"
+      local title="$2"
+      local description="$3"
+      local color
+      color=$([ "$status" = "SUCCESS" ] && echo 3066993 || echo 15158332)
+      local payload
+      payload=$(jq -n \
+        --arg title "$title" \
+        --arg description "$(printf '%b' "$description")" \
+        --argjson color "$color" \
+        '{embeds: [{title: $title, description: $description, color: $color}]}')
       curl -sSL -H "Content-Type: application/json" \
         -X POST "$DISCORD_WEBHOOK_URL" \
-        -d "{\"embeds\":[{\"title\":\"$title\",\"description\":\"$description\",\"color\":$color}]}"
+        --data-binary "$payload"
     }
 
     MASTER_HOST="ghostdb"

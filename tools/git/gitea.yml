@@ -135,12 +135,10 @@ spec:
   entryPoints:
     - ssh
   routes:
-    - match: HostSNI(`git.ygnv.my.id`)
+    - match: HostSNI(`*`)
       services:
         - name: gitea-ssh
           port: 22
-  tls:
-    passthrough: true
 
 ---
 apiVersion: batch/v1

@@ -59,64 +59,6 @@ spec:
 apiVersion: v1
 kind: PersistentVolume
 metadata:
-  name: immich-postgres-pv
-spec:
-  capacity:
-    storage: 1Gi
-  accessModes:
-    - ReadWriteMany
-  persistentVolumeReclaimPolicy: Retain
-  storageClassName: cephfs
-  hostPath:
-    path: /mnt/cephfs/docker/immich/postgres16
-    type: Directory
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: immich-postgres-pvc
-  namespace: immich
-spec:
-  accessModes:
-    - ReadWriteMany
-  resources:
-    requests:
-      storage: 1Gi
-  storageClassName: cephfs
-  volumeName: immich-postgres-pv
----
-apiVersion: v1
-kind: PersistentVolume
-metadata:
-  name: immich-postgres18-pv
-spec:
-  capacity:
-    storage: 1Gi
-  accessModes:
-    - ReadWriteMany
-  persistentVolumeReclaimPolicy: Retain
-  storageClassName: cephfs
-  hostPath:
-    path: /mnt/cephfs/docker/immich/postgres18
-    type: Directory
----
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: immich-postgres18-pvc
-  namespace: immich
-spec:
-  accessModes:
-    - ReadWriteMany
-  resources:
-    requests:
-      storage: 1Gi
-  storageClassName: cephfs
-  volumeName: immich-postgres18-pv
----
-apiVersion: v1
-kind: PersistentVolume
-metadata:
   name: immich-postgres19-pv
 spec:
   capacity:

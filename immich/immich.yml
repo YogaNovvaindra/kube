@@ -148,7 +148,7 @@ spec:
               value: "120"
             - name: DB_HOSTNAME
               value: "immich-db"
-            - name: DB_username
+            - name: DB_USERNAME
               valueFrom:
                 secretKeyRef:
                   name: db-cred

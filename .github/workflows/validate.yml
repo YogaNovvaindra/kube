@@ -1,0 +1,38 @@
+name: Validate manifests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install yamllint
+        run: pip install yamllint==1.35.1
+
+      - name: Install kubeconform
+        run: |
+          curl -fsSL https://github.com/yannh/kubeconform/releases/download/v0.6.7/kubeconform-linux-amd64.tar.gz \
+            | tar -xz kubeconform
+          sudo mv kubeconform /usr/local/bin/
+
+      - name: Collect YAML files
+        run: |
+          find . -path ./.git -prune -o -type f \( -name '*.yml' -o -name '*.yaml' \) -print \
+            | grep -vE '^(\./\.github/|\./docker-compose/|\./harbor/values.*\.yaml$|\./argocd/patches/|\./\.yamllint\.yml$|.*\.old$)' \
+            | sort > yaml-files.txt
+          cat yaml-files.txt
+
+      - name: Lint YAML
+        run: xargs yamllint < yaml-files.txt
+
+      - name: Validate Kubernetes manifests
+        run: xargs kubeconform -strict -ignore-missing-schemas -summary < yaml-files.txt
