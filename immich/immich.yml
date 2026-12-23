@@ -29,6 +29,9 @@ spec:
               memory: 1Gi
           ports:
             - containerPort: 2283
+          envFrom:
+            - configMapRef:
+                name: immich-config
           env:
             - name: TZ
               value: "Asia/Jakarta"
@@ -59,8 +62,16 @@ spec:
               value: "6379"
             - name: REDIS_PASSWORD
               value: ""
-            - name: IMMICH_MACHINE_LEARNING_URL
-              value: "http://immich-machine-learning:3003"
+            - name: IMMICH_CONFIG_OAUTH_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: immich-oauth-cred
+                  key: clientId
+            - name: IMMICH_CONFIG_OAUTH_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: immich-oauth-cred
+                  key: clientSecret
           volumeMounts:
             - name: config-volume
               mountPath: /config

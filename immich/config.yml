@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: immich-config
+  namespace: immich
+data:
+  # Cluster-specific deployment settings. These override the database config.
+  IMMICH_CONFIG_SERVER_EXTERNAL_DOMAIN: "https://immich.ygnv.my.id"
+  IMMICH_CONFIG_MACHINE_LEARNING_URLS: "http://immich-machine-learning:3003"
+  # Intel QuickSync transcoding via /dev/dri. Transcoding itself is disabled.
+  IMMICH_CONFIG_FFMPEG_ACCEL: "qsv"
+  IMMICH_CONFIG_FFMPEG_TRANSCODE: "disabled"
+  # ML models matching the blobs cached by immich-machine-learning.
+  IMMICH_CONFIG_MACHINE_LEARNING_CLIP_MODEL_NAME: "nllb-clip-large-siglip__mrl"
+  IMMICH_CONFIG_MACHINE_LEARNING_OCR_MODEL_NAME: "PP-OCRv6_medium"
+  # Built-in database backup retention.
+  IMMICH_CONFIG_BACKUP_DATABASE_KEEP_LAST_AMOUNT: "7"
+  # OAuth (Authentik). Client ID and secret are in the immich-oauth-cred SealedSecret.
+  IMMICH_CONFIG_OAUTH_ENABLED: "true"
+  IMMICH_CONFIG_OAUTH_ISSUER_URL: "https://auth.ygnv.my.id/application/o/immich/"
+  IMMICH_CONFIG_OAUTH_BUTTON_TEXT: "Login with Authentik"
