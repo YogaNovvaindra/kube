@@ -29,10 +29,13 @@ jobs:
           find . -path ./.git -prune -o -type f \( -name '*.yml' -o -name '*.yaml' \) -print \
             | grep -vE '^(\./\.github/|\./docker-compose/|\./harbor/values.*\.yaml$|\./argocd/patches/|\./\.yamllint\.yml$|.*\.old$)' \
             | sort > yaml-files.txt
-          cat yaml-files.txt
+          # Kustomize strategic merge patches are partial Deployment specs, not standalone manifests.
+          grep -vE '^(\./cert-manager/resources\.yml|\./kube-system/reloader/reloader\.yml|\./kube-system/sealed-secret/resource\.yml)$' \
+            yaml-files.txt > manifest-files.txt
+          cat manifest-files.txt
 
       - name: Lint YAML
         run: xargs yamllint < yaml-files.txt
 
       - name: Validate Kubernetes manifests
-        run: xargs kubeconform -strict -ignore-missing-schemas -summary < yaml-files.txt
+        run: xargs kubeconform -strict -ignore-missing-schemas -summary < manifest-files.txt
