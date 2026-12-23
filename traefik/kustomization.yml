@@ -14,3 +14,18 @@ resources:
   - ingress.yml
   - tls-store.yml
   - certificate.yml
+
+patches:
+  # Upstream binds the ClusterRole to traefik-ingress-controller in the default
+  # namespace. This cluster runs Traefik as the traefik SA in the traefik
+  # namespace, so rewrite the subject.
+  - target:
+      kind: ClusterRoleBinding
+      name: traefik-ingress-controller
+    patch: |-
+      - op: replace
+        path: /subjects
+        value:
+          - kind: ServiceAccount
+            name: traefik
+            namespace: traefik
