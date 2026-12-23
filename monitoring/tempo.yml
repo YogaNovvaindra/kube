@@ -87,6 +87,14 @@ spec:
             - containerPort: 14268 # jaeger ingest
             - containerPort: 14250 # jaeger grpc
             - containerPort: 9411 # zipkin
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 3200
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
           envFrom:
             - secretRef:
                 name: tempo-cred

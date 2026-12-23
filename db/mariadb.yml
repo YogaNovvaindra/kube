@@ -77,6 +77,14 @@ spec:
             - "--collect.perf_schema.eventsstatements"
           ports:
             - containerPort: 9104
+          readinessProbe:
+            httpGet:
+              path: /metrics
+              port: 9104
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
           env:
             - name: MYSQL_USER
               valueFrom:

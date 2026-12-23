@@ -32,6 +32,14 @@ spec:
             name: pgadmin-cred
         ports:
         - containerPort: 80
+        readinessProbe:
+          httpGet:
+            path: /misc/ping
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
         volumeMounts:
         - name: pgadmin-data
           mountPath: /var/lib/pgadmin

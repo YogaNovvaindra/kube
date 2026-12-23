@@ -61,6 +61,14 @@ spec:
             value: "75"
         ports:
           - containerPort: 9090
+        readinessProbe:
+          httpGet:
+            path: /-/ready
+            port: 9090
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
         volumeMounts:
           - name: config
             mountPath: /etc/prometheus

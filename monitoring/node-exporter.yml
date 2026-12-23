@@ -37,6 +37,14 @@ spec:
           ports:
             - containerPort: 9100
               hostPort: 9100
+          readinessProbe:
+            httpGet:
+              path: /metrics
+              port: 9100
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
           volumeMounts:
             - name: proc
               mountPath: /host/proc

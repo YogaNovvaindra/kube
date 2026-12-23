@@ -29,6 +29,14 @@ spec:
             - name: metrics
               containerPort: 9817
               protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /metrics
+              port: 9817
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
           resources:
             requests:
               memory: 32Mi

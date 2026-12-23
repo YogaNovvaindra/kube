@@ -53,6 +53,14 @@ spec:
           value: "3"
         ports:
         - containerPort: 8001
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 8001
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
 
 ---
 apiVersion: v1

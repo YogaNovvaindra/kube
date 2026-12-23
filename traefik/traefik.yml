@@ -59,6 +59,14 @@ spec:
               containerPort: 1515
             - name: metrics
               containerPort: 8899
+          readinessProbe:
+            httpGet:
+              path: /metrics
+              port: 8899
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
           # env:
           #   - name: CF_API_EMAIL
           #     valueFrom:

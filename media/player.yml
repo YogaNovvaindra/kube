@@ -33,6 +33,14 @@ spec:
               memory: 256Mi
           ports:
             - containerPort: 32400
+          readinessProbe:
+            httpGet:
+              path: /identity
+              port: 32400
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
           env:
             - name: PUID
               value: "1000"
@@ -149,6 +157,14 @@ spec:
               memory: 256Mi
           ports:
             - containerPort: 8096
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8096
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
           env:
             - name: TZ
               value: "Asia/Jakarta"

@@ -28,6 +28,14 @@ spec:
         envFrom:
           - secretRef:
               name: pve-exporter-cred
+        readinessProbe:
+          httpGet:
+            path: /metrics
+            port: 9221
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
 ---
 # service.yaml
 apiVersion: v1

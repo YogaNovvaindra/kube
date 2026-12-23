@@ -42,6 +42,14 @@ spec:
             name: semaphore-cred
         ports:
         - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /api/ping
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
         volumeMounts:
         - name: data
           mountPath: /var/lib/semaphore

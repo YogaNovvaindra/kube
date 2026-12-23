@@ -139,6 +139,14 @@ spec:
             - name: syslog-ubi-sta
               containerPort: 5143
               protocol: UDP
+          readinessProbe:
+            httpGet:
+              path: /-/ready
+              port: 12345
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
           resources:
             requests:
               cpu: 50m

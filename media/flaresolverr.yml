@@ -31,6 +31,14 @@ spec:
             #   memory: 2Gi
           ports:
             - containerPort: 8191
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8191
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
           env:
             - name: LOG_LEVEL
               value: "info"

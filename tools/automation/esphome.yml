@@ -47,6 +47,14 @@ spec:
                 name: esphome-credentials
           ports:
             - containerPort: 6052
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 6052
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
           volumeMounts:
             - name: config
               mountPath: /config

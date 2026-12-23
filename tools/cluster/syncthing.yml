@@ -39,6 +39,14 @@ spec:
             - containerPort: 21027
               name: discovery
               protocol: UDP
+          readinessProbe:
+            httpGet:
+              path: /rest/noauth/health
+              port: 8384
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
           env:
             - name: PUID
               value: "0"

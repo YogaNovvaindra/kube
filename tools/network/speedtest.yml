@@ -38,6 +38,14 @@ spec:
               memory: 32Mi
           ports:
             - containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
 ---
 # Service for openspeedtest
 apiVersion: v1
@@ -104,6 +112,14 @@ spec:
               memory: 64Mi
           ports:
             - containerPort: 5216
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 5216
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
           env:
             - name: TZ
               value: "Asia/Jakarta"
