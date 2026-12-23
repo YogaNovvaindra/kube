@@ -5,7 +5,12 @@ resources:
   - https://github.com/cert-manager/cert-manager/releases/download/v1.22.0/cert-manager.yaml
   - cloudflare-secret.yml
   - cluster-issuer.yml
-namespace: cert-manager
+# Do not set `namespace:` here: upstream intentionally places the
+# leader-election Roles/RoleBindings in kube-system to match
+# --leader-election-namespace=kube-system. A global namespace override would
+# move them into cert-manager and break leader election (and cert-manager
+# metrics) once RBAC is enforced. Upstream resources already declare their
+# own namespaces.
 
 patches:
   - path: resources.yml
