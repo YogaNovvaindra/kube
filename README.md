@@ -1,371 +1,317 @@
 # 🏡 HomeLab Kubernetes Cluster
 
-Welcome to my HomeLab Kubernetes Cluster! This repository contains the configuration and deployment files for managing various services and applications in my homelab environment. The cluster is designed to provide a self-hosted, automated, and scalable infrastructure for personal and experimental use.
-
-## 📋 Table of Contents
-
-- [Screenshots](#-screenshots)
-- [Overview](#-overview)
-- [Statistics](#-statistics)
-- [Features](#-features)
-- [Prerequisites](#-prerequisites)
-- [Quick Start](#-quick-start)
-- [Repository Structure](#-repository-structure)
-- [Applications](#-applications)
-  - [Core Infrastructure & GitOps](#-core-infrastructure--gitops)
-  - [General Tools & Utilities](#️-general-tools--utilities)
-  - [Observability & Monitoring](#-observability--monitoring)
-  - [Application Services](#-application-services)
-  - [Media](#-media)
-- [Infrastructure](#-infrastructure)
-- [Deployment Workflow](#-deployment-workflow)
-- [Security Implementation](#-security-implementation)
-- [Troubleshooting](#-troubleshooting)
-- [Contributing & Adaptation](#-contributing--adaptation)
-- [License](#-license)
+Declarative GitOps configuration for a bare metal home lab running on MicroK8s. Every workload, secret reference, and Argo CD application is stored in this repository and reconciled into the cluster by Argo CD.
 
 ## 📸 Screenshots
 
-### 🏠 Homepage
+| Homepage | Argo CD | Grafana |
+| --- | --- | --- |
+| ![Homepage](images/homepage.png) | ![ArgoCD](images/argocd.png) | ![Grafana](images/grafana.png) |
 
-![Homepage](images/homepage.png)
+## 📊 At a Glance
 
-### 🚀 ArgoCD
+| Area | Detail |
+| --- | --- |
+| Cluster | MicroK8s on bare metal, CephFS as primary persistent storage |
+| GitOps | Argo CD app of apps (`apps.yml` → `gitops/`) |
+| Ingress | Traefik with TLS from cert-manager (Let's Encrypt via Cloudflare DNS01) |
+| Networking | MetalLB LoadBalancer IPs, Cloudflare Operator tunnels for public services |
+| Identity | Authentik as the central SSO/OIDC provider |
+| Registry | Harbor (`reg.ygnv.my.id`) proxying upstream images |
+| Secrets | Sealed Secrets in Git, Infisical operator for secrets synced from an external Infisical instance |
+| Updates | Keel for image updates, Renovate for version bumps |
+| Observability | Prometheus, Grafana, Loki, Tempo, Fluent-bit, Uptime Kuma, plus 8 exporters |
 
-![ArgoCD](images/argocd.png)
+## 🏗️ Architecture
 
-### 📊 Grafana
+```mermaid
+graph TD
+    User["User / Browser"] --> CF["Cloudflare Tunnel<br/>(Cloudflare Operator)"]
+    User --> LB["MetalLB VIP"]
+    CF --> Traefik["Traefik Ingress"]
+    LB --> Traefik
+    Traefik --> Apps["Services, Tools, Media,<br/>Monitoring, Immich, ..."]
+    Traefik --> Argo["Argo CD"]
 
-![Grafana](images/grafana.png)
+    Git["Git Repository"] --> Argo
+    Argo --> K8s["Kubernetes Manifests"]
+    K8s --> Apps
+    Renovate["Renovate"] -. "PRs" .-> Git
+    Keel["Keel"] -. "image updates" .-> Apps
 
-## 📊 Statistics
+    Apps --> DB["PostgreSQL / MariaDB / Valkey"]
+    Apps --> Storage["CephFS PVCs"]
+    Apps --> Metrics["Prometheus / Loki / Tempo"]
+    Metrics --> Grafana["Grafana"]
+```
 
-- **Total Applications**: 60+ services across 15+ namespaces
-- **Storage Solutions**: CephFS (distributed) + RustFS (S3-compatible)
-- **Monitoring Stack**: Full observability with 13+ exporters and Prometheus/Grafana/Tempo/Loki
-- **Security Tools**: Sealed Secrets, Trivy, Authentik SSO, Network Policies
-- **Automation**: GitOps with ArgoCD, Keel for auto-updates, Renovate for dependency management
+## 📂 Repository Structure
 
-## 🌟 Overview
+| Path | Purpose |
+| --- | --- |
+| [`apps.yml`](apps.yml) | Root Argo CD application (app of apps) pointing at `gitops/` |
+| [`gitops/`](gitops/) | One Argo CD `Application` per directory at the repo root (plus `harbor` Helm chart and `harbor-config`) |
+| [`argocd/`](argocd/) | Argo CD itself: upstream install manifest as a Kustomize base, patches, ingress, notifications, OIDC |
+| [`cert-manager/`](cert-manager/) | ClusterIssuer (Let's Encrypt + Cloudflare DNS01) |
+| [`cloudflare-operator/`](cloudflare-operator/) | ClusterTunnel definitions for exposure through Cloudflare Tunnels |
+| [`metallb/`](metallb/) | LoadBalancer IP pool and L2 advertisement |
+| [`traefik/`](traefik/) | Ingress controller, TLS store, dashboard route |
+| [`kube-system/`](kube-system/) | Keel, Reloader, Sealed Secrets, kubeseal-ui, Portainer Agent |
+| [`harbor/`](harbor/) | Harbor Helm values and registry config |
+| [`db/`](db/) | PostgreSQL, MariaDB, Valkey, pgAdmin, phpMyAdmin, backup CronJobs |
+| [`monitoring/`](monitoring/) | Prometheus, Grafana, Loki, Tempo, Fluent-bit, exporters, alerts |
+| [`tools/`](tools/) | Tools for everyday use, grouped by category |
+| [`media/`](media/) | Plex/Jellyfin and the *arr automation stack |
+| [`services/`](services/) | Personal application services and shared DB backups |
+| [`immich/`](immich/) | Immich photo/video server with ML worker |
+| [`money/`](money/) | Personal finance app |
+| [`pamawas/`](pamawas/) | Observability/AI agent pipeline (ingest, correlator, investigator, scheduler, reporter) |
+| [`docker-compose/`](docker-compose/) | Compose stacks that run outside Kubernetes (e.g. Hermes + Firecrawl) |
+| [`images/`](images/) | Screenshots used in documentation |
 
-The Kubernetes cluster follows **declarative infrastructure management** principles, where all configurations are version-controlled and automatically synchronized with the cluster state. Key organizational components include:
+Each directory has its own README with details on its manifests and configuration.
 
-- **📁 Namespace Segregation**: Services are grouped by purpose, often residing in dedicated namespaces named after the application or service group (e.g., `harbor`, `monitoring`).
-- **⚙ GitOps Workflow**: ArgoCD-driven continuous deployment from Git repository
-- **🔐 Security First**: Sealed Secrets for encrypted credential management
-- **🤖 Automated Updates**: Keel for container images and Renovate for dependency versions
+## 🚀 Bootstrap
 
-## 🚀 Features
+### Prerequisites
 
-- **📜 Declarative Configuration**: Entire infrastructure defined as code in version-controlled manifests
-- **🔄 GitOps Automation**: ArgoCD synchronization with self-healing capabilities
-- **🆕 Continuous Updates**:
-  - `Keel`: Automatic rolling updates for latest container images
-  - `Renovate`: Semantic versioning maintenance for container images
-- **📊 Observability Stack**: Prometheus/Grafana metrics, Loki logs, and Tempo tracing with alert integration
-- **🗄 Persistent Storage**: CephFS provisioner with automated volume management, plus RustFS for S3-compatible object storage
-- **🔒 Zero-Trust Security**: Authentik SSO integration and network policies
-- **📡 Load Balancing**: MetalLB for bare-metal load balancing
-- **🛡️ Secure Tunnels**: Cloudflare Operator for zero-trust tunnel routing
+- MicroK8s (or compatible Kubernetes) with a default `StorageClass`
+- `kubectl` and `kustomize` (or `kubectl -k`)
+- MetalLB installed (or adjust the `LoadBalancer` services)
+- A `kubeseal`-compatible Sealed Secrets controller key pair (see [kube-system/README.md](kube-system/README.md))
 
-## 📋 Prerequisites
+### Steps
 
-Before deploying this infrastructure, ensure you have:
-
-- **Kubernetes Cluster**: MicroK8s or compatible Kubernetes distribution (v1.24+)
-- **Storage**: CephFS provisioner configured or alternative storage class
-- **Network**:
-  - MetalLB configured for LoadBalancer services (bare-metal)
-  - DNS configured for ingress domains
-  - Optional: Cloudflare tunnel for external access
-- **Git Repository**: Access to this repository for ArgoCD
-- **Sealed Secrets**: Sealed Secrets controller installed and configured
-- **Container Registry**: Access to container images (Harbor or public registries)
-- **Hardware**:
-  - Sufficient resources for 60+ applications
-  - GPU support for media transcoding (Intel QuickSync supported)
-  - Network-attached storage for persistent volumes
-
-## 🚀 Quick Start
-
-1. **Bootstrap ArgoCD**:
+1. **Install Argo CD** using the Kustomize overlay in `argocd/`:
 
    ```bash
-   kubectl apply -f argocd/
+   kubectl apply -k argocd/
    ```
 
-2. **Deploy App-of-Apps**:
+   This installs Argo CD and applies the custom patches (ingress, resource requests, notifications, OIDC). Some patches depend on sealed secrets and values specific to this cluster, so review `argocd/kustomization.yml` first.
+
+2. **Get the initial admin password** (unless SSO is already wired up):
+
+   ```bash
+   kubectl -n argocd get secret argocd-initial-admin-secret \
+     -o jsonpath="{.data.password}" | base64 -d
+   ```
+
+3. **Register the app of apps**:
 
    ```bash
    kubectl apply -f apps.yml
    ```
 
-3. **Access ArgoCD UI**:
+   > `apps.yml` references the `local` AppProject. If you start from a stock Argo CD install, either create that project or change `spec.project` to `default`.
 
-   - Port-forward: `kubectl port-forward svc/argocd-server -n argocd 8080:443`
-   - Get admin password: `kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.data.password}" | base64 -d`
+4. **Watch it converge**:
 
-4. **Monitor Deployments**:
+   ```bash
+   argocd app list
+   argocd app get apps
+   ```
 
-   - ArgoCD will automatically sync applications from the `gitops/` directory
-   - Check status in ArgoCD UI or via CLI: `argocd app list`
+   Argo CD syncs every `Application` under `gitops/`, each with `automated: { prune: true, selfHeal: true }`.
 
-5. **Configure Sealed Secrets**:
-   - Install Sealed Secrets controller if not already installed
-   - Seal your secrets using `kubeseal` before committing
+> **Note**: Argo CD lives at `https://argocd.ygnv.my.id`. Adjust domain names, repository URLs, and sealed secrets when adapting this repo to your own cluster.
 
-> **Note**: Some applications require manual configuration of secrets and ingress rules. Refer to individual application directories for specific setup instructions.
+## 🧩 Applications
 
-## 📂 Repository Structure
+### Core Infrastructure
 
-This Git repository is organized to support a GitOps workflow with ArgoCD:
+| Component | Location | Notes |
+| --- | --- | --- |
+| Argo CD | [`argocd/`](argocd/) | Upstream manifest + Kustomize patches, Traefik IngressRoute, Discord notifications, OIDC |
+| Traefik | [`traefik/`](traefik/) | Ingress controller that terminates TLS, dashboard at `traefik.ygnv.my.id` |
+| MetalLB | [`metallb/`](metallb/) | LoadBalancer IPs on bare metal |
+| cert-manager | [`cert-manager/`](cert-manager/) | Let's Encrypt certificates via Cloudflare DNS01 |
+| Cloudflare Operator | [`cloudflare-operator/`](cloudflare-operator/) | ClusterTunnels (`ygnv`, `yoganova`) |
+| Harbor | [`harbor/`](harbor/) | Private registry at `reg.ygnv.my.id` |
+| Keel | [`kube-system/keel/`](kube-system/keel/) | Automated image updates |
+| Reloader | [`kube-system/reloader/`](kube-system/reloader/) | Rolling restarts on ConfigMap/Secret changes |
+| Sealed Secrets | [`kube-system/sealed-secret/`](kube-system/sealed-secret/) | Controller + daily key backup CronJob |
+| kubeseal-ui | [`kube-system/kubeseal-ui/`](kube-system/kubeseal-ui/) | Web UI for sealing secrets |
+| Portainer Agent | [`kube-system/portainer/`](kube-system/portainer/) | Remote cluster management |
 
-- **`gitops/`**: GitOps orchestration directory containing ArgoCD `Application` definitions. These resources manage the lifecycle of all cluster applications, including core infrastructure and user services.
-- **`apps.yml`**: Implementation of the "App-of-Apps" pattern, serving as the root entry point for ArgoCD to manage the `gitops/` directory.
-- **Application Manifests**: Top-level directories (e.g., `harbor/`, `monitoring/`, `services/`) containing raw Kubernetes manifests, Kustomize overlays, or Helm chart `values.yaml` files.
-- **`kube-system/`**: Contains core system-level services consolidated into the cluster-wide GitOps management flow.
+### Databases
 
-## 📦 Applications
+PostgreSQL, MariaDB, and Valkey StatefulSets, pgAdmin, phpMyAdmin, and scheduled backup CronJobs. See [`db/README.md`](db/README.md) and [`db/RESTORE.md`](db/RESTORE.md) for PostgreSQL restore procedures.
 
-This cluster hosts a variety of self-managed applications and services.
+### Monitoring
 
-### 🚀 Core Infrastructure & GitOps
+Prometheus, Grafana (with image renderer, provisioned dashboards, and 68 alert rules), Loki, Tempo, Fluent-bit (logs + events), Uptime Kuma, and exporters for nodes, Kubernetes state, Proxmox, X.509 certificates, MikroTik, SNMP, AdGuard, and CP450. See [`monitoring/README.md`](monitoring/README.md).
 
-- **🔄 ArgoCD**: GitOps deployment controller.
-- **🐋 Keel**: Automated image updates for latest tags (located in [cluster.yml](./gitops/cluster.yml)).
-- **[🕵️ Portainer Agent](./kube-system/portainer/portainer.yml)**: Connects to a Portainer instance for cluster management.
-- **🔏 Sealed Secrets**: Manages encrypted secrets in Git (located in [cluster.yml](./gitops/cluster.yml)).
-- **♻️ Reloader**: Automatically restarts pods when ConfigMaps or Secrets are updated (located in [cluster.yml](./gitops/cluster.yml)).
-- **🚦 Traefik**: TLS-terminating ingress controller (mentioned in Infrastructure).
-- **⚖️ MetalLB**: Load balancer for bare-metal environments (mentioned in Infrastructure).
+### Tools
 
-### 🛠️ General Tools & Utilities
+Grouped under [`tools/`](tools/README.md):
 
-#### 🔐 Security & Authentication
+| Category | Tools |
+| --- | --- |
+| AI | FreeLLMAPI |
+| Automation | Home Assistant, ESPHome, Hermes, Firecrawl |
+| Identity & Security | Authentik, Vaultwarden |
+| Storage | FileBrowser, Samba |
+| Editors | Outline, Excalidraw, BentoPDF, Vert |
+| Cluster & Network | Netbird, Semaphore, Syncthing, Speedtest |
+| Dev & Git | Gitea (with scheduled GitHub mirrors), IT-Tools |
+| Dashboard & Archiving | Homepage, Archive Team Warrior |
 
-- [🔑 Authentik](./tools/authentik): Centralized authentication and identity provider.
-- [🛡️ Vaultwarden](./tools/security/vaultwarden.yml): Self-hosted password manager (Bitwarden compatible).
+### Media
 
-#### 💻 Development & Code Management
+Plex and Jellyfin (Intel QuickSync transcoding via `/dev/dri`), Radarr, Sonarr, Bazarr, Prowlarr, Transmission, Seerr, Tautulli, Maintainerr, Crosswatch, Tofa, and FlareSolverr. See [`media/README.md`](media/README.md) for the automation workflow.
 
-- [💻 Gitea](./tools/git/gitea.yml): Self-hosted Git service and repository manager.
-- [📚 Outline](./tools/editor/outline.yml): Collaborative knowledge base/wiki.
-- [⚙️ Semaphore](./tools/cluster/semaphore.yml): UI for running Ansible playbooks.
+### Services
 
-#### 🤖 AI & LLM
+Ghost blog, Portfolio (HPA), Linear Next, EcoGuardian, Tolonto, shared DB backup CronJob, and Discord webhook credentials. Public services are exposed through Cloudflare `TunnelBinding` resources. See [`services/README.md`](services/README.md).
 
-- [🤖 FreeLLMAPI](./tools/ai/freellmapi.yml): OpenAI-compatible API and dashboard for free LLM providers.
+### Other Workloads
 
-#### 📝 Document & File Management
+| Workload | Description |
+| --- | --- |
+| [Immich](immich/README.md) | Photo and video server with ML accelerated by Intel GPU |
+| [Money](money/README.md) | Personal finance app |
+| [Pamawas](pamawas/README.md) | Observability and AI agent pipeline |
+| [Hermes + Firecrawl Compose stack](docker-compose/hermes-firecrawl/README.md) | Runs outside Kubernetes |
 
-- [📄 BentoPDF](./tools/editor/bentopdf.yml): Self-hosted PDF manipulation and conversion tool suite.
-- [📂 FileBrowser](./tools/storage/filebrowser.yml): Web-based file management interface for remote access.
-- [📁 Samba](./tools/storage/samba.yml): SMB/CIFS file sharing server for native network mounts.
-- [🔗 Syncthing](./tools/cluster/syncthing.yml): Continuous file synchronization across devices.
+## 🔐 Secrets
 
-#### 🗄️ Storage & Databases
-
-- [🗄️ RustFS](./tools/storage/rustfs.yml): S3-compatible object storage solution.
-- [🐘 pgAdmin](./db/pgadmin.yml): PostgreSQL administration and development platform.
-- [🐬 phpMyAdmin](./db/phpmyadmin.yml): Web-based administration tool for MySQL and MariaDB.
-
-#### 🎨 Collaboration & Productivity
-
-- [🎨 Excalidraw](./tools/editor/excalidraw.yml): Virtual collaborative whiteboard.
-- [🏠 Homepage](./tools/homepage): Dashboard for managing and accessing all services.
-- [🔄 n8n](./tools/automation/n8n.yml): Workflow automation platform.
-- [🏡 Home Assistant](./tools/automation/homeassistant.yml): Open-source home automation platform.
-- [🔌 ESPHome](./tools/automation/esphome.yml): Management for ESP boards.
-- [🔍 Changedetection.io](./tools/automation/changedetection.yml): Self-hosted website change monitoring.
-- [🔧 IT-Tools](./tools/utilities/it-tools.yml): Collection of handy online tools for developers.
-- [🌐 Netbird](./tools/cluster/netbird.yml): Mesh VPN and P2P networking solution for secure access.
-- [💨 Speedtest](./tools/network/speedtest.yml): Tool for checking internet connection speed.
-- [🛡️ Vert](./tools/editor/vert.yml): Clean and simple RSS feed reader.
-- [📦 Warrior](./tools/archiving/warrior.yml): Archive Team Warrior for distributed archiving.
-
-### 📊 Observability & Monitoring
-
-- [🛡️ AdGuard Exporter](./monitoring/adguard-exporter.yml): Exports AdGuard DNS metrics to Prometheus.
-- [📜 Fluent-bit](./monitoring/fluent-bit.yml): Dual setup for processing and forwarding container logs and Kubernetes events.
-- [📊 Grafana](./monitoring/grafana/grafana.yml): Dashboards for visualizing metrics and logs, powered by image renderer sidecar.
-- [☸️ Kube State Metrics](./monitoring/kube-state-metrics.yml): Exposes cluster-level metrics.
-- [✍️ Loki](./monitoring/loki-deploy.yml): Horizontally-scalable, multi-tenant log aggregation system.
-- [📡 MKTXP](./monitoring/mktxp.yml): Exporter for MikroTik router metrics.
-- [💻 Node Exporter](./monitoring/node-exporter.yml): Hardware and OS metrics exporter for *NIX kernels.
-- [📈 Prometheus](./monitoring/prometheus/prometheus-deploy.yml): Metrics collection and alerting toolkit.
-- [🖥️ PVE Exporter](./monitoring/pve-exporter.yml): Exporter for Proxmox VE host and guest metrics.
-- [📡 SNMP Exporter](./monitoring/snmp-exporter.yml): Exporter for metrics from SNMP-enabled devices.
-- [🕵️ Tempo](./monitoring/tempo.yml): Horizontally-scalable, multi-tenant distributed tracing system.
-- [💓 Uptime Kuma](./monitoring/uptime/uptime-kuma.yml): Self-hosted uptime monitoring tool.
-
-### 📦 Application Services
-
-- [🐳 Harbor](./harbor/): Enterprise-grade cloud native container registry.
-- [🖼️ Immich](./immich/immich.yml): Self-hosted high-performance photo and video backup solution.
-- [💰 Money](./money/money.yml): Personal finance management and budgeting application.
-- [🗄️ DB Backup](./services/db-backup/db-backup.yml): Automated multi-database backup cronjob.
-- [☁️ Cloudflare Operator](./cloudflare-operator): Kubernetes native controller for zero-trust Cloudflare Tunnels.
-- [🌿 EcoGuardian](./services/ecoguardian/ecoguardian.yml): Environmental monitoring and analytical service.
-- [✍️ Ghost](./services/ghost/ghost.yml): Professional self-hosted publishing platform and blog.
-- [📊 Linear Next](./services/linear-next/linear-next.yml): Streamlined issue tracking and project management suite.
-- [🐘 Tolonto](./services/tolonto/tolonto.yml): PHP LAMP development stack.
-- [🖼️ Portfolio](./services/portfolio/portfolio.yml): Personal showcase application with auto-scaling capabilities.
-
-### 🎬 Media
-
-- [🎬 Plex Media Server](./media/player.yml): 4K hardware transcoding capable media server.
-- [🎬 Jellyfin](./media/player.yml): Open-source alternative media server.
-- [📺 Arr Suite](./media): Radarr, Sonarr, Bazarr, Prowlarr stack for automated media management.
-- [📥 Transmission](./media/download.yml): Torrent client powered by Flood UI.
-- [📥 qBittorrent & Qui](./media/qbittorrent.yml): Feature-rich torrent client with multi-instance Web UI.
-- [📊 Tautulli](./media/tautulli.yml): Plex usage monitoring and analytics.
-- [📂 Seerr](./media/seerr.yml): Media request management and discovery.
-- [🧹 Maintainerr](./media/maintainerr.yml): Rule-based automated media library cleanup.
-- [🔄 Crosswatch](./media/crosswatch.yml): Media watch progress synchronization across platforms.
-- [🔧 FlareSolverr](./media/flaresolverr.yml): Proxy server to bypass Cloudflare protection for indexers.
-
-## 🛠 Infrastructure
-
-### Core Platform
-
-- **☸ Kubernetes**: MicroK8s cluster with embedded Ceph storage
-- **📦 Helm**: Package manager for chart deployments
-- **🏷️ Node Feature Discovery (NFD)**: Detects hardware features and labels nodes, enabling advanced workload scheduling
-
-### Networking & Ingress
-
-- **🚦 Traefik**: TLS-terminating ingress controller with automatic Let's Encrypt certificates.
-- **📡 MetalLB**: Load balancer for bare-metal environments providing internal IP management.
-- **🌐 Netbird**: VPN mesh networking for secure remote access.
-- **☁️ Cloudflare Operator**: Secure Cloudflare Tunnel CRDs for exposing services without public IPs or port forwarding.
-
-### Storage
-
-- **🗂 CephFS**: Distributed storage with replication (primary storage)
-- **🗄️ RustFS**: S3-compatible object storage for applications requiring S3 API
-
-### Security & Certificates
-
-- [🔐 Authentik](./tools/authentik): Centralized authentication gateway and SSO provider.
-- [🔒 cert-manager](./cert-manager): Automated TLS certificate management with Let's Encrypt integration.
-- [🛡️ Trivy](./trivy): Container vulnerability scanning and security analysis.
-
-### Data & Caching
-
-- **💾 Valkey/Redis**: In-memory data store used by Authentik, Immich, and other services
-- **🗄️ PostgreSQL/MariaDB**: Relational databases for various applications
-
-## 📜 Deployment Workflow
-
-The cluster follows a GitOps workflow where all changes are driven through Git commits:
-
-```mermaid
-graph TB
-    A[Developer: Git Commit] --> B[GitHub Repository]
-    B --> C[ArgoCD Detects Changes]
-    C --> D[ArgoCD Syncs Manifests]
-    D --> E{Kubernetes Cluster}
-    E --> F[Application Deployment]
-    F --> G[Keel Monitors Images]
-    G --> H[Renovate Checks Dependencies]
-    H --> I{Updates Available?}
-    I -->|Yes| J[Create PR or Auto-merge]
-    J --> A
-    I -->|No| K[Monitor & Maintain]
-    K --> G
-```
-
-### Workflow Components
-
-1. **Git Commit**: All infrastructure changes are committed to this repository
-2. **ArgoCD Sync**: ArgoCD continuously monitors the repository and syncs changes
-3. **Application Deployment**: Kubernetes resources are created/updated automatically
-4. **Keel Monitoring**: Keel watches container registries for new image tags
-5. **Renovate**: Automatically creates PRs for dependency updates
-6. **Self-Healing**: ArgoCD automatically corrects drift from desired state
-
-## 🔒 Security Implementation
-
-- **🔏 Sealed Secrets**: Encrypted secrets using cluster-specific certificates
-- **🛡️ Trivy**: Vulnerability scanning for container images and other artifacts
-- **🔐 RBAC Enforcement**: Namespace-bound service accounts
-- **🛡 Network Policies**: Zero-trust pod communication rules
-- **🔒 Vaultwarden**: Self-hosted Bitwarden-compatible secrets manager
-
-## 🔧 Troubleshooting
-
-### Common Issues
-
-#### ArgoCD Applications Not Syncing
+Secrets are never committed in plaintext. The workflow is:
 
 ```bash
-# Check application status
-argocd app list
+kubectl create secret generic my-secret \
+  --namespace tools \
+  --from-literal=KEY=value \
+  --dry-run=client -o yaml |
+  kubeseal --format yaml > tools/path/my-secret.yml
+```
 
-# Get detailed status
-argocd app get <app-name>
+Commit the resulting `SealedSecret`. The controller in `kube-system` decrypts it, and Reloader can restart dependent workloads when it changes. The controller's active keys are backed up daily by a CronJob. Keep that backup safe, since sealed secrets cannot be recovered without it.
 
-# Force sync if needed
+For secrets synced from Infisical, see [`infisical-operator/README.md`](infisical-operator/README.md).
+
+## 🗄️ Storage & Backups
+
+| Item | Detail |
+| --- | --- |
+| Persistent volumes | PVCs backed by CephFS; host paths under `/mnt/cephfs/docker/<category>/<app>` |
+| Database backups | Scheduled CronJobs in [`db/db-backup.yml`](db/db-backup.yml) and [`services/db-backup/db-backup.yml`](services/db-backup/db-backup.yml) |
+| PostgreSQL snapshots | Daily `pg_basebackup` snapshots with restore instructions in [`db/RESTORE.md`](db/RESTORE.md) |
+| Sealed Secrets keys | Daily backup CronJob in [`kube-system/sealed-secret/backup.yml`](kube-system/sealed-secret/backup.yml) |
+| Grafana state | PostgreSQL is the only persistent store; `/var/lib/grafana` is ephemeral |
+
+## 🔄 Update Workflow
+
+1. Commit a change to this repository.
+2. Argo CD detects the diff and syncs the affected application automatically (`selfHeal` corrects drift).
+3. **Keel** watches registries and rolls out updated images where enabled.
+4. **Renovate** (`renovate.json`) opens PRs for image, Helm chart, and Argo CD application version bumps.
+5. Merge the PR; Argo CD applies it.
+
+To force a sync manually:
+
+```bash
 argocd app sync <app-name>
 ```
 
-#### Pods Stuck in Pending
+## 🌐 Service URLs
 
-- Check node resources: `kubectl describe node`
-- Verify storage classes: `kubectl get storageclass`
-- Check node selectors match available nodes
+| Service | URL |
+| --- | --- |
+| Homepage | `https://dash.ygnv.my.id` (see [`tools/homepage/`](tools/homepage/)) |
+| Argo CD | `https://argocd.ygnv.my.id` |
+| Grafana | `https://grafana.ygnv.my.id` |
+| Prometheus | `https://prometheus.ygnv.my.id` |
+| Loki | `https://loki.ygnv.my.id` |
+| Uptime Kuma | `https://uptime.ygnv.my.id` |
+| Authentik | `https://auth.ygnv.my.id` |
+| Harbor | `https://reg.ygnv.my.id` |
+| Traefik | `https://traefik.ygnv.my.id` |
+| Gitea | `https://git.ygnv.my.id` |
+| Immich | `https://immich.ygnv.my.id` |
+| Plex | `https://plex.ygnv.my.id` |
 
-#### Storage Issues
+The full list lives in [`tools/homepage/config.yml`](tools/homepage/config.yml).
 
-- Verify CephFS is mounted: `kubectl get pv`
-- Check storage class: `kubectl get storageclass`
-- Review PVC status: `kubectl get pvc -A`
+## 🔧 Troubleshooting
 
-#### Certificate/Ingress Issues
-
-- Verify cert-manager is running: `kubectl get pods -n cert-manager`
-- Check certificate status: `kubectl get certificates -A`
-- Review Traefik logs: `kubectl logs -n traefik -l app.kubernetes.io/name=traefik`
-
-#### Secret Decryption Issues
-
-- Ensure Sealed Secrets controller is running
-- Verify secret was sealed with correct controller certificate
-- Check sealed secret status: `kubectl get sealedsecrets -A`
-
-### Useful Commands
+### Argo CD application out of sync or stuck
 
 ```bash
-# View all applications in ArgoCD
 argocd app list
+argocd app get <app-name>
+argocd app sync <app-name>
+```
 
-# Check resource usage
+### Pods stuck in Pending
+
+```bash
+kubectl describe node
+kubectl get storageclass
+kubectl get events -A --sort-by=.lastTimestamp | tail -30
+```
+
+Check node selectors, resource requests, and whether a matching PVC can be bound.
+
+### Storage issues
+
+```bash
+kubectl get pv
+kubectl get pvc -A
+kubectl get storageclass
+```
+
+### Certificate or ingress issues
+
+```bash
+kubectl get pods -n cert-manager
+kubectl get certificates -A
+kubectl get clusterissuers
+kubectl logs -n traefik -l app.kubernetes.io/name=traefik
+```
+
+### Sealed secret not decrypting
+
+```bash
+kubectl get pods -n kube-system -l name=sealed-secrets-controller
+kubectl get sealedsecrets -A
+```
+
+The secret must have been sealed with the current controller key pair (see [`kube-system/README.md`](kube-system/README.md)).
+
+### Useful commands
+
+```bash
 kubectl top nodes
 kubectl top pods -A
-
-# View logs for a specific service
 kubectl logs -n <namespace> <pod-name>
-
-# Describe a resource for debugging
 kubectl describe pod -n <namespace> <pod-name>
 ```
 
-### Getting Help
+### Documentation index
 
-- Check ArgoCD UI for application sync status and errors
-- Review Grafana dashboards for resource metrics
-- Check Prometheus alerts for system issues
-- Review individual application logs in their respective namespaces
+- [GitOps applications](gitops/README.md)
+- [Argo CD](argocd/README.md)
+- [Traefik](traefik/README.md)
+- [MetalLB](metallb/README.md)
+- [cert-manager](cert-manager/README.md)
+- [Cloudflare Operator](cloudflare-operator/README.md)
+- [Harbor](harbor/README.md)
+- [kube-system](kube-system/README.md)
+- [Databases](db/README.md) · [Restore guide](db/RESTORE.md)
+- [Monitoring](monitoring/README.md)
+- [Tools](tools/README.md)
+- [Media](media/README.md)
+- [Services](services/README.md)
+- [Immich](immich/README.md)
+- [Money](money/README.md)
+- [Pamawas](pamawas/README.md)
+- [Infisical Operator](infisical-operator/README.md)
 
 ## 🤝 Contributing & Adaptation
 
-While primarily personal infrastructure, this setup demonstrates:
-
-- Enterprise-grade patterns for homelab use
-- Scalable GitOps implementation
-- Security-conscious home infrastructure
-  Feel free to fork and adapt components to your environment!
+This is personal infrastructure, shared as a reference. Feel free to fork and adapt it. Expect to replace domains, repository URLs, registry names, sealed secrets, and values specific to this cluster (node names, CephFS paths, IP pools).
 
 ## 📜 License
 
-This project is licensed under the MIT License.
+Licensed under the MIT License. See [`LICENSE`](LICENSE).

@@ -8,11 +8,10 @@ A collection of utility tools, development environments, automation platforms, a
 - **[FreeLLMAPI](ai/freellmapi.yml)**: OpenAI-compatible API and dashboard aggregating free LLM providers
 
 ### 🤖 Automation (`automation/`)
-- **[n8n](automation/n8n.yml)**: Workflow automation platform
 - **[Home Assistant](automation/homeassistant.yml)**: Open source home automation that puts local control and privacy first
 - **[ESPHome](automation/esphome.yml)**: System that lets you control your ESP boards
-- **[Authensa](automation/authensa.yml)**: Autonomous Product Engine & AI Agent Orchestration (Mission Control)
-- **[OpenClaw](automation/openclaw.yml)**: AI Agent Gateway Runtime for Authensa
+- **[Hermes](automation/hermes.yml)**: AI agent service
+- **[Firecrawl](automation/firecrawl.yml)**: Web scraping and crawling stack (API, worker, Playwright, RabbitMQ)
 - **[Hermes and Firecrawl Compose stack](../docker-compose/hermes-firecrawl/README.md)**: Docker Compose setup for running both services and Firecrawl dependencies outside Kubernetes
 
 ### 🔐 Security & Identity (`authentik/`, `security/`)
@@ -20,7 +19,6 @@ A collection of utility tools, development environments, automation platforms, a
 - **[Vaultwarden](security/vaultwarden.yml)**: Self-hosted Bitwarden-compatible password manager
 
 ### 🗄️ Storage & File Management (`storage/`)
-- **[RustFS](storage/rustfs.yml)**: S3-compatible object storage solution
 - **[FileBrowser](storage/filebrowser.yml)**: Web-based file manager
 - **[Samba](storage/samba.yml)**: SMB/CIFS file sharing server mapped to CephFS
 
