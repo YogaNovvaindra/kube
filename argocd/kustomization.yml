@@ -6,6 +6,8 @@ namespace: argocd
 resources:
   # Official Argo CD installation manifest - stable release
   - https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.7/manifests/install.yaml
+  # AppProject used by all applications in this repository
+  - project.yml
   # Custom Traefik IngressRoute
   - ingress.yml
   - argocd-notifications-secret.yml

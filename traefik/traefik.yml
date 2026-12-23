@@ -123,6 +123,17 @@ spec:
       port: 8899
       targetPort: metrics
 ---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: traefik
+  namespace: traefik
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app: traefik
+---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
 metadata:

@@ -11,8 +11,7 @@ spec:
     path: kube-system
     repoURL: https://github.com/YogaNovvaindra/kube.git
     targetRevision: HEAD
-  sources: []
-  project: default
+  project: local
   syncPolicy:
     automated:
       prune: true

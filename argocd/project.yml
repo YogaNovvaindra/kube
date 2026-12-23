@@ -1,0 +1,47 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: local
+  namespace: argocd
+spec:
+  description: Homelab applications managed from this repository
+  sourceRepos:
+    - https://github.com/YogaNovvaindra/kube.git
+    - https://helm.goharbor.io
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: argocd
+    - server: https://kubernetes.default.svc
+      namespace: cert-manager
+    - server: https://kubernetes.default.svc
+      namespace: cloudflare-operator-system
+    - server: https://kubernetes.default.svc
+      namespace: db
+    - server: https://kubernetes.default.svc
+      namespace: harbor
+    - server: https://kubernetes.default.svc
+      namespace: immich
+    - server: https://kubernetes.default.svc
+      namespace: kube-system
+    - server: https://kubernetes.default.svc
+      namespace: media
+    - server: https://kubernetes.default.svc
+      namespace: metallb-system
+    - server: https://kubernetes.default.svc
+      namespace: money
+    - server: https://kubernetes.default.svc
+      namespace: monitoring
+    - server: https://kubernetes.default.svc
+      namespace: pamawas
+    - server: https://kubernetes.default.svc
+      namespace: services
+    - server: https://kubernetes.default.svc
+      namespace: tools
+    - server: https://kubernetes.default.svc
+      namespace: traefik
+  clusterResourceWhitelist:
+    - group: "*"
+      kind: "*"
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"

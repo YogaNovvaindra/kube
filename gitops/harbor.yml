@@ -4,7 +4,7 @@ metadata:
   name: harbor
   namespace: argocd
 spec:
-  project: default
+  project: local
   sources:
     - repoURL: https://helm.goharbor.io
       chart: harbor

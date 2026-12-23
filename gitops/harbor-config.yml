@@ -4,7 +4,7 @@ metadata:
   name: harbor-config
   namespace: argocd
 spec:
-  project: default
+  project: local
   source:
     repoURL: https://github.com/YogaNovvaindra/kube.git
     path: harbor/config

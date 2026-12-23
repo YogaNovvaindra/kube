@@ -103,7 +103,7 @@ Each directory has its own README with details on its manifests and configuratio
    kubectl apply -f apps.yml
    ```
 
-   > `apps.yml` references the `local` AppProject. If you start from a stock Argo CD install, either create that project or change `spec.project` to `default`.
+   > `apps.yml` references the `local` AppProject defined in `argocd/project.yml`, which is created by step 1. It restricts sources to this repository and the Harbor Helm chart, and destinations to the cluster namespaces used here.
 
 4. **Watch it converge**:
 

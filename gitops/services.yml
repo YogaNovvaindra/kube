@@ -13,8 +13,7 @@ spec:
     targetRevision: HEAD
     directory:
       recurse: true
-  sources: []
-  project: default
+  project: local
   syncPolicy:
     automated:
       prune: true
