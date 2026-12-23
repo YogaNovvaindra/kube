@@ -5,3 +5,42 @@ resources:
   - https://raw.githubusercontent.com/metallb/metallb/v0.16.2/config/manifests/metallb-native.yaml
   - metallb-config.yml
 namespace: metallb-system
+
+patches:
+  # The MetalLB controller and speaker serve their HTTPS metrics endpoint behind
+  # controller-runtime's authn/authz filter, which performs TokenReview and
+  # SubjectAccessReview calls. Upstream RBAC does not grant those, so with RBAC
+  # enforced the /metrics endpoints return HTTP 500 and Prometheus marks all
+  # MetalLB targets down.
+  - target:
+      kind: ClusterRole
+      name: metallb-system:controller
+    patch: |-
+      - op: add
+        path: /rules/-
+        value:
+          apiGroups: ["authentication.k8s.io"]
+          resources: ["tokenreviews"]
+          verbs: ["create"]
+      - op: add
+        path: /rules/-
+        value:
+          apiGroups: ["authorization.k8s.io"]
+          resources: ["subjectaccessreviews"]
+          verbs: ["create"]
+  - target:
+      kind: ClusterRole
+      name: metallb-system:speaker
+    patch: |-
+      - op: add
+        path: /rules/-
+        value:
+          apiGroups: ["authentication.k8s.io"]
+          resources: ["tokenreviews"]
+          verbs: ["create"]
+      - op: add
+        path: /rules/-
+        value:
+          apiGroups: ["authorization.k8s.io"]
+          resources: ["subjectaccessreviews"]
+          verbs: ["create"]
