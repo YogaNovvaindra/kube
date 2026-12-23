@@ -11,7 +11,7 @@ data:
   IMMICH_CONFIG_FFMPEG_ACCEL: "qsv"
   IMMICH_CONFIG_FFMPEG_TRANSCODE: "disabled"
   # ML models matching the blobs cached by immich-machine-learning.
-  IMMICH_CONFIG_MACHINE_LEARNING_CLIP_MODEL_NAME: "nllb-clip-large-siglip__mrl"
+  IMMICH_CONFIG_MACHINE_LEARNING_CLIP_MODEL_NAME: "ViT-SO400M-16-SigLIP2-384__webli"
   IMMICH_CONFIG_MACHINE_LEARNING_OCR_MODEL_NAME: "PP-OCRv6_medium"
   # Built-in database backup retention.
   IMMICH_CONFIG_BACKUP_DATABASE_KEEP_LAST_AMOUNT: "7"
