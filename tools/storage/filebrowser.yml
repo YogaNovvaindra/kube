@@ -17,7 +17,7 @@ spec:
     matchLabels:
       app: filebrowser
   strategy:
-    type: RollingUpdate
+    type: Recreate
   template:
     metadata:
       labels:
