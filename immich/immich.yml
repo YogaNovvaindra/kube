@@ -73,15 +73,11 @@ spec:
                   name: immich-oauth-cred
                   key: clientSecret
           volumeMounts:
-            - name: config-volume
-              mountPath: /config
             - name: photos-volume
               mountPath: /data
             - name: pictures-volume
               mountPath: /pictures
               readOnly: true
-            - name: libraries-volume
-              mountPath: /libraries
             - name: cache-volume
               mountPath: /cache
             # Add device mounts
@@ -92,12 +88,6 @@ spec:
           securityContext:
             privileged: true
       volumes:
-        - name: config-volume
-          persistentVolumeClaim:
-            claimName: immich-config-pvc
-        - name: libraries-volume
-          persistentVolumeClaim:
-            claimName: immich-libraries-pvc
         - name: photos-volume
           persistentVolumeClaim:
             claimName: immich-photos-pvc
@@ -174,8 +164,6 @@ spec:
                   name: db-cred
                   key: dbname
           volumeMounts:
-            - name: config-volume
-              mountPath: /config
             - name: cache-volume
               mountPath: /cache
             # Add device mounts for OpenVINO
@@ -184,9 +172,6 @@ spec:
           securityContext:
             privileged: true
       volumes:
-        - name: config-volume
-          persistentVolumeClaim:
-            claimName: immich-config-pvc
         - name: cache-volume
           persistentVolumeClaim:
             claimName: immich-cache-pvc
