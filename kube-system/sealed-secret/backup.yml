@@ -1,3 +1,35 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: sealed-secrets-backup
+  namespace: kube-system
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: sealed-secrets-backup
+  namespace: kube-system
+rules:
+  # list cannot be restricted with resourceNames, so scope is the kube-system
+  # namespace only; the backup script additionally verifies the active key label.
+  - apiGroups: [""]
+    resources: ["secrets"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: sealed-secrets-backup
+  namespace: kube-system
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: sealed-secrets-backup
+subjects:
+  - kind: ServiceAccount
+    name: sealed-secrets-backup
+    namespace: kube-system
+---
 apiVersion: batch/v1
 kind: CronJob
 metadata:
@@ -11,7 +43,7 @@ spec:
     spec:
       template:
         spec:
-          serviceAccountName: default # Use default SA with RBAC permissions
+          serviceAccountName: sealed-secrets-backup
           containers:
             - name: sealed-secrets-backup
               image: reg.ygnv.my.id/docker/alpine/kubectl:1.38.0
@@ -21,14 +53,36 @@ spec:
                 - -c
                 - |
                   set -eo pipefail
+                  umask 077
                   BACKUP_DIR="/backup"
+                  KEY_LABEL="sealedsecrets.bitnami.com/sealed-secrets-key"
 
-                  PRIVATE_KEY=$(kubectl get secret -n kube-system \
-                    -l sealedsecrets.bitnami.com/sealed-secrets-key=active \
+                  PRIVATE_KEYS=$(kubectl get secret -n kube-system \
+                    -l "${KEY_LABEL}=active" \
                     -o name)
 
-                  kubectl get -n kube-system ${PRIVATE_KEY} -o yaml \
-                    > ${BACKUP_DIR}/sealed-secrets-key-$(date +%Y%m%d-%H%M%S).yml
+                  if [ -z "${PRIVATE_KEYS}" ]; then
+                    echo "No active sealed-secrets key found" >&2
+                    exit 1
+                  fi
+
+                  # RBAC cannot filter list by label, so verify every matched
+                  # secret actually carries the active key label before reading it.
+                  for KEY in ${PRIVATE_KEYS}; do
+                    LABEL=$(kubectl get -n kube-system "${KEY}" \
+                      -o jsonpath="{.metadata.labels.sealedsecrets\.bitnami\.com/sealed-secrets-key}")
+                    if [ "${LABEL}" != "active" ]; then
+                      echo "Refusing to back up ${KEY}: missing ${KEY_LABEL}=active label" >&2
+                      exit 1
+                    fi
+                  done
+
+                  BACKUP_FILE="${BACKUP_DIR}/sealed-secrets-key-$(date +%Y%m%d-%H%M%S).yml"
+                  : > "${BACKUP_FILE}"
+                  for KEY in ${PRIVATE_KEYS}; do
+                    kubectl get -n kube-system "${KEY}" -o yaml >> "${BACKUP_FILE}"
+                    printf '\n---\n' >> "${BACKUP_FILE}"
+                  done
 
                   # Rotate backups - keep last 3
                   ls -1t /backup/sealed-secrets-key-*.yml | tail -n +4 | xargs -r rm -f
@@ -41,17 +95,3 @@ spec:
               hostPath:
                 path: /mnt/cephfs/docker/kube-system/sealed-secret
                 type: Directory
----
-apiVersion: rbac.authorization.k8s.io/v1
-kind: RoleBinding
-metadata:
-  name: sealed-secrets-backup
-  namespace: kube-system
-roleRef:
-  apiGroup: rbac.authorization.k8s.io
-  kind: ClusterRole
-  name: view
-subjects:
-  - kind: ServiceAccount
-    name: default
-    namespace: kube-system
