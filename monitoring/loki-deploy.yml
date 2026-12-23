@@ -107,7 +107,7 @@ spec:
     matchLabels:
       app: loki
   strategy:
-    type: RollingUpdate
+    type: Recreate
   template:
     metadata:
       labels:
