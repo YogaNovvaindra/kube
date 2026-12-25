@@ -62,11 +62,11 @@ spec:
             path: /api/ping
             port: http
           periodSeconds: 10
-        livenessProbe:
-          httpGet:
-            path: /api/ping
-            port: http
-          periodSeconds: 30
+        # livenessProbe:
+        #   httpGet:
+        #     path: /api/ping
+        #     port: http
+        #   periodSeconds: 30
         volumeMounts:
         - name: data
           mountPath: /app/server/data

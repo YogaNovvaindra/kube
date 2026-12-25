@@ -71,11 +71,11 @@ spec:
               path: /api/v1/health
               port: 33333
             periodSeconds: 30
-          livenessProbe:
-            httpGet:
-              path: /api/v1/health
-              port: 33333
-            periodSeconds: 30
+          # livenessProbe:
+          #   httpGet:
+          #     path: /api/v1/health
+          #     port: 33333
+          #   periodSeconds: 30
           volumeMounts:
             - name: dev-dri
               mountPath: /dev/dri

@@ -929,10 +929,10 @@ database:
     #    cpu: 100m
     # The timeout used in livenessProbe; 1 to 5 seconds
     livenessProbe:
-      timeoutSeconds: 1
+      timeoutSeconds: 5
     # The timeout used in readinessProbe; 1 to 5 seconds
     readinessProbe:
-      timeoutSeconds: 1
+      timeoutSeconds: 5
     extraEnvVars: []
     nodeSelector: {}
     tolerations: []
