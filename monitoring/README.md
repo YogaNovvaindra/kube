@@ -70,7 +70,7 @@ Metrics are collected from various sources using dedicated exporters:
 - **Processors**: `memory_limiter` (400 MiB limit), `batch`
 - **Scraping**: `otel_collector` job in Prometheus scrapes `:8888`
 - **Usage**: point apps at `http://otel-collector.monitoring.svc.cluster.local:4318` (HTTP) or `otel-collector.monitoring.svc.cluster.local:4317` (gRPC) instead of Tempo directly
-- **External OTLP HTTP (e.g. Proxmox)**: Traefik exposes OTLP HTTP on `http://10.1.1.55:4318` via the `otlp` entrypoint and `otel-collector` IngressRoute (paths `/v1/traces`, `/v1/metrics`, `/v1/logs`). In Proxmox: Datacenter → Options → OpenTelemetry → Endpoint `10.1.1.55`, Protocol `HTTP`, Port `4318`
+- **External OTLP HTTP (e.g. Proxmox)**: `https://otel.ygnv.my.id` via the `otel-collector` IngressRoute on Traefik `https` (paths `/v1/traces`, `/v1/metrics`, `/v1/logs`, TLS from `ygnv-wildcard-cert`). In Proxmox: Datacenter → Options → OpenTelemetry → Endpoint `otel.ygnv.my.id`, Protocol `HTTPS`, Port `443`
 
 ### Tempo — Distributed Tracing
 - **Image**: `grafana/tempo:3.0.0`

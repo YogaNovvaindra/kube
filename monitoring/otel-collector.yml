@@ -167,10 +167,12 @@ metadata:
   namespace: monitoring
 spec:
   entryPoints:
-    - otlp
+    - https
   routes:
-    - match: PathPrefix(`/v1/traces`) || PathPrefix(`/v1/metrics`) || PathPrefix(`/v1/logs`)
+    - match: Host(`otel.ygnv.my.id`) && (PathPrefix(`/v1/traces`) || PathPrefix(`/v1/metrics`) || PathPrefix(`/v1/logs`))
       kind: Rule
       services:
         - name: otel-collector
           port: 4318
+  tls:
+    secretName: ygnv-wildcard-cert

@@ -59,8 +59,6 @@ spec:
               containerPort: 1515
             - name: metrics
               containerPort: 8899
-            - name: otlp
-              containerPort: 4318
           readinessProbe:
             httpGet:
               path: /metrics
@@ -132,9 +130,6 @@ spec:
     - name: metrics
       port: 8899
       targetPort: metrics
-    - name: otlp
-      port: 4318
-      targetPort: otlp
 ---
 apiVersion: policy/v1
 kind: PodDisruptionBudget
