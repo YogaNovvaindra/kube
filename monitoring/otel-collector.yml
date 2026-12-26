@@ -109,20 +109,10 @@ spec:
             periodSeconds: 10
             timeoutSeconds: 3
             failureThreshold: 3
-          livenessProbe:
-            httpGet:
-              path: /
-              port: 13133
-            initialDelaySeconds: 15
-            periodSeconds: 20
-            timeoutSeconds: 3
-            failureThreshold: 3
           resources:
             requests:
               cpu: 100m
               memory: 128Mi
-            limits:
-              memory: 512Mi
           volumeMounts:
             - name: config
               mountPath: /etc/otelcol

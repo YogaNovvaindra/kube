@@ -29,14 +29,14 @@ spec:
   type: LoadBalancer
   loadBalancerIP: 10.1.1.55
   externalIPs:
-    - 10.1.1.11
+  - 10.1.1.11
   selector:
     app: portainer-agent
   ports:
-    - name: http
-      protocol: TCP
-      port: 9001
-      targetPort: 9001
+  - name: http
+    protocol: TCP
+    port: 9001
+    targetPort: 9001
 ---
 apiVersion: v1
 kind: Service

@@ -93,12 +93,12 @@ metadata:
     app: hermes
 spec:
   entryPoints:
-    - http
-    - https
+  - http
+  - https
   routes:
-    - match: Host(`hermes.ygnv.my.id`)
-      kind: Rule
-      services:
-        - name: hermes
-          port: 9119
+  - match: Host(`hermes.ygnv.my.id`)
+    kind: Rule
+    services:
+    - name: hermes
+      port: 9119
   tls: {}

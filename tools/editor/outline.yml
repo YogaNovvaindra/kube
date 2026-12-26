@@ -100,12 +100,12 @@ metadata:
     app: outline
 spec:
   entryPoints:
-    - http
-    - https
+  - http
+  - https
   routes:
-    - match: Host(`outline.ygnv.my.id`)
-      kind: Rule
-      services:
-        - name: outline
-          port: 3000
+  - match: Host(`outline.ygnv.my.id`)
+    kind: Rule
+    services:
+    - name: outline
+      port: 3000
   tls: {}

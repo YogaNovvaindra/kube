@@ -70,8 +70,8 @@ metadata:
     app: pgadmin
 spec:
   entryPoints:
-    - http
-    - https
+  - http
+  - https
   routes:
   - match: Host(`pgadmin.ygnv.my.id`)
     kind: Rule

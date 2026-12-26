@@ -59,12 +59,12 @@ metadata:
     app: excalidraw
 spec:
   entryPoints:
-    - http
-    - https
+  - http
+  - https
   routes:
-    - match: Host(`excalidraw.ygnv.my.id`)
-      kind: Rule
-      services:
-        - name: excalidraw
-          port: 80
+  - match: Host(`excalidraw.ygnv.my.id`)
+    kind: Rule
+    services:
+    - name: excalidraw
+      port: 80
   tls: {}

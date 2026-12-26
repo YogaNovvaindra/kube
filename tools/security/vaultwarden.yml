@@ -68,12 +68,12 @@ metadata:
     app: vaultwarden
 spec:
   entryPoints:
-    - http
-    - https
+  - http
+  - https
   routes:
-    - match: Host(`vaultwarden.ygnv.my.id`)
-      kind: Rule
-      services:
-        - name: vaultwarden
-          port: 80
+  - match: Host(`vaultwarden.ygnv.my.id`)
+    kind: Rule
+    services:
+    - name: vaultwarden
+      port: 80
   tls: {}

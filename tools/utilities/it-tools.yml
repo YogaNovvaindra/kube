@@ -60,12 +60,12 @@ metadata:
   namespace: tools
 spec:
   entryPoints:
-    - http
-    - https
+  - http
+  - https
   routes:
-    - match: Host(`tools.ygnv.my.id`)
-      kind: Rule
-      services:
-        - name: it-tools
-          port: 80
+  - match: Host(`tools.ygnv.my.id`)
+    kind: Rule
+    services:
+    - name: it-tools
+      port: 80
   tls: {}

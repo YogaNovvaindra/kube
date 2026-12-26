@@ -24,10 +24,10 @@ spec:
         app: repocket
     spec:
       tolerations:
-        - key: "stateless"
-          operator: "Equal"
-          value: "true"
-          effect: "NoSchedule"
+      - key: "stateless"
+        operator: "Equal"
+        value: "true"
+        effect: "NoSchedule"
       containers:
       - name: repocket
         image: repocket/repocket:latest
@@ -126,10 +126,10 @@ spec:
         app: pawns
     spec:
       tolerations:
-        - key: "stateless"
-          operator: "Equal"
-          value: "true"
-          effect: "NoSchedule"
+      - key: "stateless"
+        operator: "Equal"
+        value: "true"
+        effect: "NoSchedule"
       containers:
       - name: pawns
         image: iproyal/pawns-cli:latest

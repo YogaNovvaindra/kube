@@ -26,16 +26,16 @@ spec:
         imagePullPolicy: IfNotPresent
         command: ['/bin/sh', '-c']
         args:
-          - apk add gettext &&
-            envsubst < /config-template/prometheus.yml > /etc/prometheus/prometheus.yml
+        - apk add gettext &&
+          envsubst < /config-template/prometheus.yml > /etc/prometheus/prometheus.yml
         volumeMounts:
-          - name: config-template
-            mountPath: /config-template
-          - name: config
-            mountPath: /etc/prometheus
+        - name: config-template
+          mountPath: /config-template
+        - name: config
+          mountPath: /etc/prometheus
         envFrom:
-          - secretRef:
-              name: prometheus-cred
+        - secretRef:
+            name: prometheus-cred
       containers:
       - name: prometheus
         image: reg.ygnv.my.id/docker/prom/prometheus:v3.17.0
@@ -44,23 +44,23 @@ spec:
           requests:
             memory: 2Gi
         args:
-          - "--config.file=/etc/prometheus/prometheus.yml"
-          - "--storage.tsdb.path=/prometheus"
-          - "--web.enable-lifecycle"
-          - "--web.enable-remote-write-receiver"
-          - "--storage.tsdb.retention.time=15d"
-          - "--storage.tsdb.wal-compression"
-          # - "--storage.tsdb.min-block-duration=1h"
-          # - "--storage.tsdb.max-block-duration=2h"
-          # - "--storage.tsdb.wal-segment-size=64MB"
-          # - "--storage.tsdb.head-chunks-write-queue-size=2048"
-          # - "--query.max-concurrency=10"
-          # - "--enable-feature=agent"
+        - "--config.file=/etc/prometheus/prometheus.yml"
+        - "--storage.tsdb.path=/prometheus"
+        - "--web.enable-lifecycle"
+        - "--web.enable-remote-write-receiver"
+        - "--storage.tsdb.retention.time=15d"
+        - "--storage.tsdb.wal-compression"
+        # - "--storage.tsdb.min-block-duration=1h"
+        # - "--storage.tsdb.max-block-duration=2h"
+        # - "--storage.tsdb.wal-segment-size=64MB"
+        # - "--storage.tsdb.head-chunks-write-queue-size=2048"
+        # - "--query.max-concurrency=10"
+        # - "--enable-feature=agent"
         env:
-          - name: GOGC
-            value: "75"
+        - name: GOGC
+          value: "75"
         ports:
-          - containerPort: 9090
+        - containerPort: 9090
         readinessProbe:
           httpGet:
             path: /-/ready
@@ -70,20 +70,20 @@ spec:
           timeoutSeconds: 3
           failureThreshold: 3
         volumeMounts:
-          - name: config
-            mountPath: /etc/prometheus
-          - name: storage-volume
-            mountPath: /prometheus
-      volumes:
-        - name: config-template
-          configMap:
-            name: prometheus-config
         - name: config
-          emptyDir: {}
+          mountPath: /etc/prometheus
         - name: storage-volume
-          hostPath:
-            path: /mnt/cephfs/docker/monitoring/prometheus
-            type: Directory  
+          mountPath: /prometheus
+      volumes:
+      - name: config-template
+        configMap:
+          name: prometheus-config
+      - name: config
+        emptyDir: {}
+      - name: storage-volume
+        hostPath:
+          path: /mnt/cephfs/docker/monitoring/prometheus
+          type: Directory
 ---
 apiVersion: v1
 kind: Service
@@ -94,9 +94,9 @@ spec:
   selector:
     app: prometheus
   ports:
-    - protocol: TCP
-      port: 9090
-      targetPort: 9090
+  - protocol: TCP
+    port: 9090
+    targetPort: 9090
 ---
 apiVersion: traefik.io/v1alpha1
 kind: IngressRoute
@@ -105,13 +105,13 @@ metadata:
   namespace: monitoring
 spec:
   entryPoints:
-    - http
-    - https
+  - http
+  - https
   routes:
-    - match: Host(`prometheus.ygnv.my.id`)
-      kind: Rule
-      services:
-        - name: prometheus
-          port: 9090
-          # strategy: drr
+  - match: Host(`prometheus.ygnv.my.id`)
+    kind: Rule
+    services:
+    - name: prometheus
+      port: 9090
+      # strategy: drr
   tls: {}

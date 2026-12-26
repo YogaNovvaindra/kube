@@ -271,12 +271,12 @@ metadata:
     app: firecrawl
 spec:
   entryPoints:
-    - http
-    - https
+  - http
+  - https
   routes:
-    - match: Host(`firecrawl.ygnv.my.id`)
-      kind: Rule
-      services:
-        - name: firecrawl-api
-          port: 3002
+  - match: Host(`firecrawl.ygnv.my.id`)
+    kind: Rule
+    services:
+    - name: firecrawl-api
+      port: 3002
   tls: {}

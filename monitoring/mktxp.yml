@@ -146,45 +146,45 @@ spec:
         - name: mktxp-volume
           mountPath: /root/mktxp/
       initContainers:
-        - name: config-processor
-          image: reg.ygnv.my.id/docker/alpine:3.25.1
-          imagePullPolicy: IfNotPresent
-          command: ["/bin/sh", "-c"]
-          args:
-            - apk add --no-cache gettext;
-              envsubst < /config-template/mktxp.conf > /mktxp-volume/mktxp.conf;
-          volumeMounts:
-            - name: config-template
-              mountPath: /config-template
-            - name: mktxp-volume
-              mountPath: /mktxp-volume
-          env:
-            - name: USERNAME
-              valueFrom:
-                secretKeyRef:
-                  name: mktxp-cred
-                  key: username
-            - name: PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: mktxp-cred
-                  key: password
-            - name: E50UG
-              valueFrom:
-                secretKeyRef:
-                  name: mktxp-cred
-                  key: e50ug
-            - name: SXT5HPnD
-              valueFrom:
-                secretKeyRef:
-                  name: mktxp-cred
-                  key: sxt5hpnd
-      volumes:
-        - name: mktxp-volume
-          emptyDir: {}
+      - name: config-processor
+        image: reg.ygnv.my.id/docker/alpine:3.25.1
+        imagePullPolicy: IfNotPresent
+        command: ["/bin/sh", "-c"]
+        args:
+        - apk add --no-cache gettext;
+          envsubst < /config-template/mktxp.conf > /mktxp-volume/mktxp.conf;
+        volumeMounts:
         - name: config-template
-          configMap:
-            name: mktxp-config
+          mountPath: /config-template
+        - name: mktxp-volume
+          mountPath: /mktxp-volume
+        env:
+        - name: USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: mktxp-cred
+              key: username
+        - name: PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: mktxp-cred
+              key: password
+        - name: E50UG
+          valueFrom:
+            secretKeyRef:
+              name: mktxp-cred
+              key: e50ug
+        - name: SXT5HPnD
+          valueFrom:
+            secretKeyRef:
+              name: mktxp-cred
+              key: sxt5hpnd
+      volumes:
+      - name: mktxp-volume
+        emptyDir: {}
+      - name: config-template
+        configMap:
+          name: mktxp-config
 ---
 apiVersion: v1
 kind: Service

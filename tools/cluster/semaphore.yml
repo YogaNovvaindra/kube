@@ -89,9 +89,9 @@ spec:
   - http
   - https
   routes:
-    - match: Host(`semaphore.ygnv.my.id`)
-      kind: Rule
-      services:
-        - name: semaphore
-          port: 3000
+  - match: Host(`semaphore.ygnv.my.id`)
+    kind: Rule
+    services:
+    - name: semaphore
+      port: 3000
   tls: {}

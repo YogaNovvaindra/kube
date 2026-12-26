@@ -59,4 +59,4 @@ spec:
   type: LoadBalancer
   loadBalancerIP: 10.1.1.55
   externalIPs:
-    - 10.1.1.11
+  - 10.1.1.11

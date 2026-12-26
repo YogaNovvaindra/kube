@@ -26,8 +26,8 @@ spec:
           requests:
             memory: 64Mi
         envFrom:
-          - secretRef:
-              name: pve-exporter-cred
+        - secretRef:
+            name: pve-exporter-cred
         readinessProbe:
           httpGet:
             path: /metrics
@@ -47,6 +47,6 @@ spec:
   selector:
     app: pve-exporter
   ports:
-    - protocol: TCP
-      port: 9221
-      targetPort: 9221
+  - protocol: TCP
+    port: 9221
+    targetPort: 9221
