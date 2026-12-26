@@ -31,7 +31,7 @@ spec:
               protocol: TCP
           readinessProbe:
             httpGet:
-              path: /metrics
+              path: /healthz
               port: 9817
             initialDelaySeconds: 5
             periodSeconds: 10
