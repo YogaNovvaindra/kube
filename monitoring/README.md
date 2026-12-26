@@ -39,6 +39,7 @@ graph TD
 | **Grafana** | [`grafana/grafana.yml`](grafana/grafana.yml) | Dashboard visualization with image-renderer sidecar |
 | **Loki** | [`loki-deploy.yml`](loki-deploy.yml) | Horizontally-scalable log aggregation (TSDB v13 schema) |
 | **Tempo** | [`tempo.yml`](tempo.yml) | Distributed tracing backend (OTLP, Jaeger, Zipkin) |
+| **OTel Collector** | [`otel-collector.yml`](otel-collector.yml) | OpenTelemetry gateway: OTLP in, routes traces to Tempo, metrics to Prometheus, logs to Loki |
 | **Fluent-bit (logs)** | [`fluent-bit.yml`](fluent-bit.yml) | DaemonSet: forwards container and Kubernetes node journal logs to Loki |
 | **Fluent-bit (events)** | [`fluent-bit.yml`](fluent-bit.yml) | Deployment: forwards Kubernetes events to Loki |
 | **Uptime Kuma** | [`uptime/uptime-kuma.yml`](uptime/uptime-kuma.yml) | Self-hosted uptime & service monitoring (MariaDB backend) |
@@ -58,6 +59,18 @@ Metrics are collected from various sources using dedicated exporters:
 | **AdGuard Exporter** | [`adguard-exporter.yml`](adguard-exporter.yml) | `9618` | AdGuard DNS server metrics |
 
 ## ⚙️ Configuration
+
+### OTel Collector — OpenTelemetry Gateway
+- **Image**: `otel/opentelemetry-collector-contrib:0.142.0`
+- **Service**: `otel-collector.monitoring.svc.cluster.local` — OTLP gRPC (`:4317`), OTLP HTTP (`:4318`), self-metrics (`:8888`), health (`:13133`)
+- **Pipelines**:
+  - traces → Tempo (`tempo.monitoring:4317`)
+  - metrics → Prometheus remote write (`prometheus.monitoring:9090/api/v1/write`)
+  - logs → Loki OTLP (`loki.monitoring:3100/otlp`)
+- **Processors**: `memory_limiter` (400 MiB limit), `batch`
+- **Scraping**: `otel_collector` job in Prometheus scrapes `:8888`
+- **Usage**: point apps at `http://otel-collector.monitoring.svc.cluster.local:4318` (HTTP) or `otel-collector.monitoring.svc.cluster.local:4317` (gRPC) instead of Tempo directly
+- **External OTLP HTTP (e.g. Proxmox)**: Traefik exposes OTLP HTTP on `http://10.1.1.55:4318` via the `otlp` entrypoint and `otel-collector` IngressRoute (paths `/v1/traces`, `/v1/metrics`, `/v1/logs`). In Proxmox: Datacenter → Options → OpenTelemetry → Endpoint `10.1.1.55`, Protocol `HTTP`, Port `4318`
 
 ### Tempo — Distributed Tracing
 - **Image**: `grafana/tempo:3.0.0`

@@ -86,6 +86,8 @@ data:
         address: ":1515"
       metrics:
         address: ":8899"
+      otlp:
+        address: ":4318"
 
     serversTransport:
       insecureSkipVerify: true
