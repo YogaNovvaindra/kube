@@ -26,7 +26,7 @@ data:
               type: prometheus
               uid: prometheus
             editorMode: code
-            expr: max by (cluster, id) (pve_cluster_info{job="proxmox",quorate="0"})
+            expr: (count(proxmox_node_uptime_seconds{job="proxmox-ve"}) < bool 2)
             instant: true
             range: false
             refId: A
@@ -66,8 +66,8 @@ data:
         for: 2m
         annotations:
           summary: Proxmox cluster quorum lost
-          description: 'Proxmox cluster {{ $labels.id }} has reported quorate=0 for at least 2 minutes.'
-          value: '{{ $values.B.Value | printf "%.0f" }} (1=quorum lost)'
+          description: 'Fewer than 2 Proxmox nodes are reporting metrics for at least 2 minutes (cluster quorum lost or collectors unreachable).'
+          value: '{{ $values.B.Value | printf "%.0f" }} (1=quorum lost, reported by fewer than 2 nodes)'
         labels:
           severity: critical
           domain: infrastructure
@@ -90,7 +90,7 @@ data:
               type: prometheus
               uid: prometheus
             editorMode: code
-            expr: max by (cluster, id) (pve_up{job="proxmox",id=~"node/.+"})
+            expr: absent_over_time(proxmox_node_uptime_seconds{job="proxmox-ve",node="pve"}[10m]) or absent_over_time(proxmox_node_uptime_seconds{job="proxmox-ve",node="pve2"}[10m]) or absent_over_time(proxmox_node_uptime_seconds{job="proxmox-ve",node="pve-thinkpad"}[10m])
             instant: true
             range: false
             refId: A
@@ -117,7 +117,7 @@ data:
             - evaluator:
                 params:
                 - 0.5
-                type: lt
+                type: gt
               operator:
                 type: and
               query:
@@ -129,16 +129,16 @@ data:
               type: query
         for: 5m
         annotations:
-          summary: Proxmox host down ({{ $labels.id }})
-          description: 'Proxmox host {{ $labels.id }} has been unavailable for at least 5 minutes.'
-          value: '{{ $values.B.Value | printf "%.0f" }} (1=up, 0=down)'
+          summary: Proxmox host down ({{ $labels.node }})
+          description: 'Proxmox host {{ $labels.node }} has not reported metrics for at least 10 minutes.'
+          value: '{{ $values.B.Value | printf "%.0f" }} (1=down)'
         labels:
           severity: critical
           domain: infrastructure
           component: proxmox
           owner: platform
           actionable: 'true'
-        noDataState: NoData
+        noDataState: OK
         execErrState: Error
       - uid: proxmox_host_recently_rebooted
         title: Proxmox Host Recently Rebooted
@@ -154,7 +154,7 @@ data:
               type: prometheus
               uid: prometheus
             editorMode: code
-            expr: max by (cluster, id) (pve_uptime_seconds{job="proxmox",id=~"node/.+"})
+            expr: max by (node) (proxmox_node_uptime_seconds{job="proxmox-ve"})
             instant: true
             range: false
             refId: A
@@ -193,8 +193,8 @@ data:
               type: query
         for: 2m
         annotations:
-          summary: Proxmox host recently rebooted ({{ $labels.id }})
-          description: 'Proxmox host {{ $labels.id }} rebooted within the last hour.'
+          summary: Proxmox host recently rebooted ({{ $labels.node }})
+          description: 'Proxmox host {{ $labels.node }} rebooted within the last hour.'
           value: '{{ $values.B.Value | humanizeDuration }} uptime'
         labels:
           severity: info
@@ -223,7 +223,7 @@ data:
               type: prometheus
               uid: prometheus
             editorMode: code
-            expr: 100 * max by (cluster, id) (avg_over_time(pve_cpu_usage_ratio{job="proxmox",id=~"node/.+"}[5m]))
+            expr: 100 * max by (node) (avg_over_time(proxmox_node_cpustat_cpu_percent{job="proxmox-ve"}[5m]))
             instant: true
             range: false
             refId: A
@@ -262,7 +262,7 @@ data:
               type: query
         for: 15m
         annotations:
-          summary: High CPU usage on Proxmox host {{ $labels.id }}
+          summary: High CPU usage on Proxmox host {{ $labels.node }}
           description: 'Proxmox host CPU usage has remained above 85% for 15 minutes.'
           value: '{{ $values.B.Value | printf "%.2f" }}%'
         labels:
@@ -287,7 +287,7 @@ data:
               type: prometheus
               uid: prometheus
             editorMode: code
-            expr: 100 * max by (cluster, id) (pve_memory_usage_bytes{job="proxmox",id=~"node/.+"} / pve_memory_size_bytes{job="proxmox",id=~"node/.+"})
+            expr: 100 * max by (node) (proxmox_node_memory_memused_bytes{job="proxmox-ve"} / proxmox_node_memory_memtotal_bytes{job="proxmox-ve"})
             instant: true
             range: false
             refId: A
@@ -326,7 +326,7 @@ data:
               type: query
         for: 15m
         annotations:
-          summary: High memory usage on Proxmox host {{ $labels.id }}
+          summary: High memory usage on Proxmox host {{ $labels.node }}
           description: 'Proxmox host memory usage has remained above 90% for 15 minutes.'
           value: '{{ $values.B.Value | printf "%.2f" }}%'
         labels:
@@ -351,7 +351,7 @@ data:
               type: prometheus
               uid: prometheus
             editorMode: code
-            expr: 100 * max by (cluster, id) (pve_disk_usage_bytes{job="proxmox",id=~"node/.+"} / pve_disk_size_bytes{job="proxmox",id=~"node/.+"})
+            expr: 100 * max by (node) (proxmox_node_blockstat_used_bytes{job="proxmox-ve"} / proxmox_node_blockstat_blocks_bytes{job="proxmox-ve"})
             instant: true
             range: false
             refId: A
@@ -390,7 +390,7 @@ data:
               type: query
         for: 15m
         annotations:
-          summary: Proxmox host disk nearly full ({{ $labels.id }})
+          summary: Proxmox host disk nearly full ({{ $labels.node }})
           description: 'Proxmox host disk usage has remained above 85% for 15 minutes.'
           value: '{{ $values.B.Value | printf "%.2f" }}%'
         labels:
