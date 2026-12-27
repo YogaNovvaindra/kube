@@ -84,7 +84,7 @@ spec:
     spec:
       containers:
         - name: otel-collector
-          image: reg.ygnv.my.id/docker/otel/opentelemetry-collector-contrib:0.142.0
+          image: reg.ygnv.my.id/docker/otel/opentelemetry-collector-contrib:0.167.0
           imagePullPolicy: IfNotPresent
           args:
             - --config=/etc/otelcol/config.yaml
