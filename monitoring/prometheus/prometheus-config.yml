@@ -150,28 +150,28 @@ data:
           - target_label: platform
             replacement: kubernetes
 
-      # Proxmox VE monitoring
-      - job_name: proxmox
-        metrics_path: /pve
-        params:
-          module: [default]
-        static_configs:
-          - targets: 
-              - ${PVE_1_ENDPOINT}
-              - ${PVE_2_ENDPOINT}
-              - ${PVE_THINKPAD_ENDPOINT}
-            labels:
-              cluster: 'proxmox_cluster'
-              platform: proxmox
-        relabel_configs:
-          - source_labels: [__address__]
-            target_label: __param_target
-          - source_labels: [__address__]
-            regex: (.*)
-            replacement: ${1}
-            target_label: instance
-          - target_label: __address__
-            replacement: pve-exporter:9221
+      # Proxmox VE monitoring (retired: pve-exporter scaled to 0, replaced by OTel job proxmox-ve)
+      # - job_name: proxmox
+      #   metrics_path: /pve
+      #   params:
+      #     module: [default]
+      #   static_configs:
+      #     - targets:
+      #         - ${PVE_1_ENDPOINT}
+      #         - ${PVE_2_ENDPOINT}
+      #         - ${PVE_THINKPAD_ENDPOINT}
+      #       labels:
+      #         cluster: 'proxmox_cluster'
+      #         platform: proxmox
+      #   relabel_configs:
+      #     - source_labels: [__address__]
+      #       target_label: __param_target
+      #     - source_labels: [__address__]
+      #       regex: (.*)
+      #       replacement: ${1}
+      #       target_label: instance
+      #     - target_label: __address__
+      #       replacement: pve-exporter:9221
 
       # Pamawas monitoring
       - job_name: pamawas
