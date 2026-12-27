@@ -3,6 +3,8 @@ kind: Kustomization
 namespace: kube-system
 
 resources:
+  - coredns
+  - metrics-server
   - sealed-secret
   - kubeseal-ui/kubeseal-ui.yml
   - kubeseal-ui/kubeseal-cred.yml

@@ -4,6 +4,32 @@ This directory contains core infrastructure utilities and cluster-wide managemen
 
 ## 📂 Structure
 
+### [🌐 CoreDNS](coredns/coredns.yml)
+
+Cluster DNS, migrated from the MicroK8s `dns` addon and now managed by Argo CD.
+
+- **Primary Manifest**: `coredns/coredns.yml`
+- Pins the `kube-dns` Service ClusterIP (`10.152.183.10`); do not change it.
+- Upstream resolvers are `forward . 10.1.1.50 10.1.1.1` in the `coredns` ConfigMap.
+
+> [!WARNING]
+> Do not run `microk8s enable dns` or `microk8s disable dns` after this migration. MicroK8s does not re-apply addons on upgrade, but those commands would overwrite these manifests and, for `disable dns`, remove kubelet's `--cluster-dns`/`--cluster-domain` flags.
+
+---
+
+### [📈 Metrics Server](metrics-server/metrics-server.yml)
+
+Kubernetes resource metrics API (`kubectl top`), migrated from the MicroK8s `metrics-server` addon and now managed by Argo CD.
+
+- **Primary Manifest**: `metrics-server/metrics-server.yml`
+- Keeps `--kubelet-insecure-tls` and the `kubernetes.io/arch: amd64` node selector from the addon.
+- The MicroK8s `microk8s-admin` ClusterRoleBinding is cluster bootstrap state and intentionally not managed here.
+
+> [!WARNING]
+> Do not run `microk8s enable metrics-server` or `microk8s disable metrics-server` after this migration.
+
+---
+
 ### [♻️ Cluster Reloader](reloader/reloader.yml)
 
 Reloader automatically restarts Pods when their associated ConfigMaps or Secrets are updated. It monitors changes and performs rolling upgrades for Deployments, StatefulSets, and DaemonSets.
