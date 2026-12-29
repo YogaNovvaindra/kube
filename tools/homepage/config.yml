@@ -634,28 +634,28 @@ data:
             version: 2
 
     - Smart Home:
-      - Home Assistant:
-          icon: home-assistant.png
-          href: https://homeassistant.ygnv.my.id
-          description: Home automation and control platform
-          siteMonitor: http://homeassistant.tools:8123
-          widget:
-            type: homeassistant
-            url: http://homeassistant.tools:8123
-            key: ${HOMEASSISTANT_KEY}
-            custom:
-              - state: sensor.esp_dht11_humidity
-                label: Outdoor Humidity
-                value: "{state}%"
-              - state: sensor.esp_dht11_temperature
-                label: Outdoor Temp
-                value: "{state}°C"
-              - state: sensor.esp_dht22_humidity
-                label: Bedroom Humidity
-                value: "{state}%"
-              - state: sensor.esp_dht22_temperature
-                label: Bedroom Temp
-                value: "{state}°C"
+      # - Home Assistant:
+      #     icon: home-assistant.png
+      #     href: https://homeassistant.ygnv.my.id
+      #     description: Home automation and control platform
+      #     siteMonitor: http://homeassistant.tools:8123
+      #     widget:
+      #       type: homeassistant
+      #       url: http://homeassistant.tools:8123
+      #       key: ${HOMEASSISTANT_KEY}
+      #       custom:
+      #         - state: sensor.esp_dht11_humidity
+      #           label: Outdoor Humidity
+      #           value: "{state}%"
+      #         - state: sensor.esp_dht11_temperature
+      #           label: Outdoor Temp
+      #           value: "{state}°C"
+      #         - state: sensor.esp_dht22_humidity
+      #           label: Bedroom Humidity
+      #           value: "{state}%"
+      #         - state: sensor.esp_dht22_temperature
+      #           label: Bedroom Temp
+      #           value: "{state}°C"
       - ESPHome:
           icon: esphome.png
           href: https://esphome.ygnv.my.id
