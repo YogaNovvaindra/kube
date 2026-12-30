@@ -1,0 +1,81 @@
+# ARTEX panel + runner on the shared PostgreSQL in the db namespace.
+# The bundled postgres is disabled; its password still comes from existingSecret.
+images:
+  tag: "0.7.2"
+
+existingSecret: artex-secrets
+
+panel:
+  env:
+    ARTEX_TRUSTED_PROXIES: "10.41.0.0/16"
+  resources:
+    requests:
+      cpu: 100m
+      memory: 512Mi
+    limits:
+      cpu: "2"
+      memory: 4Gi
+  # Traefik reaches the panel through the Kubernetes Ingress resource below.
+  service:
+    type: ClusterIP
+    port: 8787
+  nodeSelector:
+    kubernetes.io/arch: amd64
+
+runner:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 500m
+      memory: 512Mi
+  nodeSelector:
+    kubernetes.io/arch: amd64
+
+sandbox:
+  # MicroK8s: Calico pod range, MicroK8s service range, node network.
+  clusterCIDRs:
+    - 10.41.0.0/16
+    - 10.152.183.0/24
+    - 10.1.1.0/24
+  worker:
+    cpuLimit: "2"
+    memoryLimit: 2Gi
+
+persistence:
+  data:
+    existingClaim: artex-data
+  keys:
+    existingClaim: artex-keys
+  sandbox:
+    existingClaim: artex-sandbox
+    accessMode: ReadWriteMany
+
+postgres:
+  # Shared PostgreSQL 19 in the db namespace (postgres.db.svc.cluster.local).
+  enabled: false
+  user: postgres
+  database: artex
+  external:
+    host: postgres.db.svc.cluster.local
+    port: 5432
+    sslMode: disable
+
+networkPolicy:
+  enabled: true
+  panelIngressFrom:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: traefik
+  panelEgressTo:
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: db
+      podSelector:
+        matchLabels:
+          app: postgres
+  # The kubernetes Service IP and the API server endpoint (10.1.1.11:16443).
+  apiServerCIDRs:
+    - 10.152.183.1/32
+    - 10.1.1.11/32

@@ -66,6 +66,7 @@ graph TD
 | [`immich/`](immich/) | Immich photo/video server with ML worker |
 | [`money/`](money/) | Personal finance app |
 | [`pamawas/`](pamawas/) | Observability/AI agent pipeline (ingest, correlator, investigator, scheduler, reporter) |
+| [`artex/`](artex/) | ARTEX autonomous pentest platform (Helm values + namespace, storage, secret, ingress) |
 | [`docker-compose/`](docker-compose/) | Compose stacks that run outside Kubernetes (e.g. Hermes + Firecrawl) |
 | [`images/`](images/) | Screenshots used in documentation |
 
@@ -172,6 +173,7 @@ Ghost blog, Portfolio (HPA), Linear Next, EcoGuardian, Tolonto, shared DB backup
 | [Immich](immich/README.md) | Photo and video server with ML accelerated by Intel GPU |
 | [Money](money/README.md) | Personal finance app |
 | [Pamawas](pamawas/README.md) | Observability and AI agent pipeline |
+| [ARTEX](artex/README.md) | Autonomous penetration testing platform (Helm, shared PostgreSQL) |
 | [Hermes + Firecrawl Compose stack](docker-compose/hermes-firecrawl/README.md) | Runs outside Kubernetes |
 
 ## 🔐 Secrets

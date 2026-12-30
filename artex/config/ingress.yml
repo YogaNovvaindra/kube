@@ -1,0 +1,25 @@
+# Traefik Ingress for the ARTEX panel. The wildcard TLS secret is the
+# cluster's default TLS store certificate (traefik/ygnv-wildcard-cert).
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: artex
+  namespace: artex
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts:
+        - artex.ygnv.my.id
+  rules:
+    - host: artex.ygnv.my.id
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: artex-panel
+                port:
+                  number: 8787

@@ -1,0 +1,31 @@
+# Cluster objects for the ARTEX release: Namespace, CephFS-backed PVCs,
+# SealedSecret and the Traefik Ingress. Kept out of the Helm application
+# because Argo CD skips `ref` sources on sync (same pattern as harbor-config).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: artex-config
+  namespace: argocd
+spec:
+  project: local
+  source:
+    repoURL: https://github.com/YogaNovvaindra/kube.git
+    path: artex/config
+    targetRevision: HEAD
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: artex
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ApplyOutOfSyncOnly=true
+      - PrunePropagationPolicy=foreground
+    retry:
+      limit: 5
+      backoff:
+        duration: 5s
+        factor: 2
+        maxDuration: 3m

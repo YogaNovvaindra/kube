@@ -550,6 +550,11 @@ data:
           href: https://freellmapi.ygnv.my.id
           description: Aggregate free tiers from dozens of providers.
           siteMonitor: http://freellmapi.tools:3001
+      - ARTEX:
+          icon: https://raw.githubusercontent.com/BaaRai/ARTEX/main/web/public/logo.svg
+          href: https://artex.ygnv.my.id
+          description: Autonomous penetration testing platform.
+          siteMonitor: http://artex-panel.artex:8787
 
     - Productivity Tools:
       - Openspeedtest:

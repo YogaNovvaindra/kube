@@ -1,0 +1,11 @@
+# Namespace for the ARTEX release. It must contain nothing else: task pods
+# run here, and the chart's admission policies keep the runner away from
+# every other pod.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: artex
+  labels:
+    pod-security.kubernetes.io/enforce: baseline
+    pod-security.kubernetes.io/warn: baseline
+    pod-security.kubernetes.io/audit: baseline

@@ -1,0 +1,38 @@
+# ARTEX Helm release, managed by Argo CD. The chart is taken from the
+# upstream repository at the release tag that matches images.tag, so the
+# admission policies and the four images come from the same release.
+# The PVCs, SealedSecret, Namespace and Ingress are in gitops/artex-config.yml.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: artex
+  namespace: argocd
+spec:
+  project: local
+  sources:
+    - repoURL: https://github.com/BaaRai/ARTEX.git
+      targetRevision: v0.7.2
+      path: deploy/helm/artex
+      helm:
+        valueFiles:
+          - $local/artex/values.yaml
+    - repoURL: https://github.com/YogaNovvaindra/kube.git
+      targetRevision: HEAD
+      ref: local
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: artex
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ApplyOutOfSyncOnly=true
+      - PrunePropagationPolicy=foreground
+    retry:
+      limit: 5
+      backoff:
+        duration: 5s
+        factor: 2
+        maxDuration: 3m
