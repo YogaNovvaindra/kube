@@ -5,8 +5,6 @@ kind: Ingress
 metadata:
   name: artex
   namespace: artex
-  annotations:
-    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
 spec:
   ingressClassName: traefik
   tls:
