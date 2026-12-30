@@ -5,6 +5,10 @@ kind: Ingress
 metadata:
   name: artex
   namespace: artex
+  annotations:
+    # This cluster's Traefik entrypoints are named http and https (not the
+    # default web/websecure), so the router must name them explicitly.
+    traefik.ingress.kubernetes.io/router.entrypoints: http,https
 spec:
   ingressClassName: traefik
   tls:
