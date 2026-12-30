@@ -11,7 +11,7 @@ spec:
   storageClassName: artex-cephfs
   hostPath:
     path: /mnt/cephfs/docker/artex/data
-    type: Directory
+    type: DirectoryOrCreate
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -40,7 +40,7 @@ spec:
   storageClassName: artex-cephfs
   hostPath:
     path: /mnt/cephfs/docker/artex/keys
-    type: Directory
+    type: DirectoryOrCreate
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -69,7 +69,7 @@ spec:
   storageClassName: artex-cephfs
   hostPath:
     path: /mnt/cephfs/docker/artex/sandbox
-    type: Directory
+    type: DirectoryOrCreate
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
