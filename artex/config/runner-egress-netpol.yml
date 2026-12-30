@@ -1,0 +1,19 @@
+# Relaxed runner egress. The chart's artex-runner NetworkPolicy allows only
+# ports 443/6443 to apiServerCIDRs (MicroK8s actually serves the API on 16443),
+# and it is always rendered regardless of networkPolicy.enabled. NetworkPolicies
+# are additive, so this policy adds an allow-all egress rule for the runner pod
+# (covers the MicroK8s API on 16443 and any other destination the runner needs).
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: artex-runner-egress-relaxed
+  namespace: artex
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: artex
+      app.kubernetes.io/instance: artex
+      app.kubernetes.io/component: runner
+  policyTypes: ["Egress"]
+  egress:
+    - {}
