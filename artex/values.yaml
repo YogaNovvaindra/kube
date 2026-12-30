@@ -91,9 +91,17 @@ networkPolicy:
       podSelector:
         matchLabels:
           app: postgres
-    # Traefik's MetalLB VIP, for the in-cluster FreeLLMAPI endpoint.
+    # Traefik's MetalLB VIP and pods, for the in-cluster FreeLLMAPI endpoint.
+    # The VIP DNATs to Traefik pod IPs in 10.41.0.0/16, which the chart's
+    # default egress rule excepts, so the Traefik pods are allowed explicitly.
     - ipBlock:
         cidr: 10.1.1.55/32
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: traefik
+      podSelector:
+        matchLabels:
+          app: traefik
   # The kubernetes Service IP and the API server endpoint (10.1.1.11:16443).
   apiServerCIDRs:
     - 10.152.183.1/32
