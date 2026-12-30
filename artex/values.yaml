@@ -1,7 +1,16 @@
 # ARTEX panel + runner on the shared PostgreSQL in the db namespace.
 # The bundled postgres is disabled; its password still comes from existingSecret.
 images:
-  tag: "0.7.2"
+  tag: "v0.7.2"
+  # Pull through the Harbor registry proxy (reg.ygnv.my.id proxies ghcr.io).
+  artex:
+    repository: reg.ygnv.my.id/ghcr/baarai/artex
+  runner:
+    repository: reg.ygnv.my.id/ghcr/baarai/artex-runner
+  worker:
+    repository: reg.ygnv.my.id/ghcr/baarai/artex-worker
+  egressProxy:
+    repository: reg.ygnv.my.id/ghcr/baarai/artex-egress-proxy
 
 existingSecret: artex-secrets
 

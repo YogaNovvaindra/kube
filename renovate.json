@@ -56,6 +56,15 @@
       "automerge": true,
       "automergeType": "pr",
       "ignoreTests": true
+    },
+    {
+      "matchManagers": [
+        "custom.regex"
+      ],
+      "matchDepNames": [
+        "BaaRai/ARTEX"
+      ],
+      "groupName": "artex"
     }
   ],
   "platformAutomerge": true,
@@ -155,6 +164,30 @@
       ],
       "datasourceTemplate": "github-releases",
       "depNameTemplate": "stakater/Reloader"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^gitops/artex\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "targetRevision:\\s*['\"]?(?<currentValue>v[0-9][0-9.]*)['\"]?"
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "BaaRai/ARTEX",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^artex/values\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "tag:\\s*\"?(?<currentValue>v[0-9][0-9.]*)\"?"
+      ],
+      "datasourceTemplate": "github-releases",
+      "depNameTemplate": "BaaRai/ARTEX",
+      "versioningTemplate": "semver"
     }
   ]
 }
