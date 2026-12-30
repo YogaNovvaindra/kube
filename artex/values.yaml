@@ -24,6 +24,10 @@ panel:
     # address; the LLM URL guard refuses private endpoints unless the exact
     # host:port is listed here.
     ARTEX_LLM_PRIVATE_ENDPOINTS: "freellmapi.ygnv.my.id:443"
+    # Task-scoped stdio MCP is Docker-backend only; the Kubernetes backend
+    # refuses it. The shared browser is the supported exception: the panel
+    # runs Playwright MCP against a panel-owned loopback CDP browser.
+    ARTEX_SHARED_BROWSER: "true"
   resources:
     requests:
       cpu: 100m
