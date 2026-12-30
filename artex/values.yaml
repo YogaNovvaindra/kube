@@ -1,10 +1,5 @@
-# ARTEX panel + runner on the shared PostgreSQL in the db namespace.
-# The bundled postgres is disabled; its password still comes from existingSecret.
 images:
   tag: "v0.7.2"
-  # Pull through the Harbor registry proxy (reg.ygnv.my.id proxies ghcr.io).
-  # Harbor has no node-level credentials for task pods, which get no pull
-  # secret; the ghcr project is public on this registry, so anonymous pulls work.
   pullPolicy: IfNotPresent
   artex:
     repository: reg.ygnv.my.id/ghcr/baarai/artex
@@ -20,13 +15,7 @@ existingSecret: artex-secrets
 panel:
   env:
     ARTEX_TRUSTED_PROXIES: "10.41.0.0/16"
-    # freellmapi.ygnv.my.id resolves to the MetalLB VIP 10.1.1.55, a private
-    # address; the LLM URL guard refuses private endpoints unless the exact
-    # host:port is listed here.
     ARTEX_LLM_PRIVATE_ENDPOINTS: "freellmapi.ygnv.my.id:443"
-    # Task-scoped stdio MCP is Docker-backend only; the Kubernetes backend
-    # refuses it. The shared browser is the supported exception: the panel
-    # runs Playwright MCP against a panel-owned loopback CDP browser.
     ARTEX_SHARED_BROWSER: "true"
   resources:
     requests:
@@ -35,7 +24,6 @@ panel:
     limits:
       cpu: "2"
       memory: 4Gi
-  # Traefik reaches the panel through the Kubernetes Ingress resource below.
   service:
     type: ClusterIP
     port: 8787
@@ -54,7 +42,6 @@ runner:
     kubernetes.io/arch: amd64
 
 sandbox:
-  # MicroK8s: Calico pod range, MicroK8s service range, node network.
   clusterCIDRs:
     - 10.41.0.0/16
     - 10.152.183.0/24
@@ -73,7 +60,6 @@ persistence:
     accessMode: ReadWriteMany
 
 postgres:
-  # Shared PostgreSQL 19 in the db namespace (postgres.db.svc.cluster.local).
   enabled: false
   user: postgres
   database: artex
@@ -83,9 +69,6 @@ postgres:
     sslMode: disable
 
 networkPolicy:
-  # Relaxed: the panel and database are not network-restricted, so the panel
-  # can reach any in-cluster endpoint (FreeLLMAPI, Traefik, databases, ...).
-  # The runner and task-pod policies are independent of this switch and stay on.
   enabled: false
   # The kubernetes Service IP and the API server endpoint (10.1.1.11:16443).
   apiServerCIDRs:

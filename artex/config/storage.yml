@@ -1,6 +1,3 @@
-# Persistent volumes for ARTEX, backed by hostPath on the cluster's CephFS mount.
-# The chart's default claims are RWO with no storage class; MicroK8s has none,
-# so the claims are pre-bound to these RWX volumes instead.
 apiVersion: v1
 kind: PersistentVolume
 metadata:
@@ -14,7 +11,7 @@ spec:
   storageClassName: artex-cephfs
   hostPath:
     path: /mnt/cephfs/docker/artex/data
-    type: DirectoryOrCreate
+    type: Directory
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -43,7 +40,7 @@ spec:
   storageClassName: artex-cephfs
   hostPath:
     path: /mnt/cephfs/docker/artex/keys
-    type: DirectoryOrCreate
+    type: Directory
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -72,7 +69,7 @@ spec:
   storageClassName: artex-cephfs
   hostPath:
     path: /mnt/cephfs/docker/artex/sandbox
-    type: DirectoryOrCreate
+    type: Directory
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
