@@ -20,6 +20,10 @@ existingSecret: artex-secrets
 panel:
   env:
     ARTEX_TRUSTED_PROXIES: "10.41.0.0/16"
+    # freellmapi.ygnv.my.id resolves to the MetalLB VIP 10.1.1.55, a private
+    # address; the LLM URL guard refuses private endpoints unless the exact
+    # host:port is listed here.
+    ARTEX_LLM_PRIVATE_ENDPOINTS: "freellmapi.ygnv.my.id:443"
   resources:
     requests:
       cpu: 100m
@@ -87,6 +91,9 @@ networkPolicy:
       podSelector:
         matchLabels:
           app: postgres
+    # Traefik's MetalLB VIP, for the in-cluster FreeLLMAPI endpoint.
+    - ipBlock:
+        cidr: 10.1.1.55/32
   # The kubernetes Service IP and the API server endpoint (10.1.1.11:16443).
   apiServerCIDRs:
     - 10.152.183.1/32
