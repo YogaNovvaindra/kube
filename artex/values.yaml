@@ -3,6 +3,9 @@
 images:
   tag: "v0.7.2"
   # Pull through the Harbor registry proxy (reg.ygnv.my.id proxies ghcr.io).
+  # Harbor has no node-level credentials for task pods, which get no pull
+  # secret; the ghcr project is public on this registry, so anonymous pulls work.
+  pullPolicy: IfNotPresent
   artex:
     repository: reg.ygnv.my.id/ghcr/baarai/artex
   runner:
