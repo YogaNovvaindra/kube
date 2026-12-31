@@ -72,7 +72,7 @@
               "fieldConfig": {
                 "defaults": {
                   "color": {
-                    "mode": "continuous-GrYlRd"
+                    "mode": "continuous-blues"
                   },
                   "max": 100,
                   "min": 0,
@@ -176,7 +176,7 @@
               "fieldConfig": {
                 "defaults": {
                   "color": {
-                    "mode": "continuous-GrYlRd"
+                    "mode": "continuous-blues"
                   },
                   "custom": {
                     "axisBorderShow": false,
@@ -212,6 +212,8 @@
                       "mode": "off"
                     }
                   },
+                  "max": 100,
+                  "min": 0,
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
@@ -293,24 +295,24 @@
               "fieldConfig": {
                 "defaults": {
                   "color": {
-                    "mode": "continuous-GrYlRd"
+                    "mode": "continuous-BlYlRd"
                   },
-                  "max": 60,
-                  "min": 0,
+                  "max": 50,
+                  "min": 10,
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
                       {
-                        "color": "green",
+                        "color": "blue",
                         "value": 0
                       },
                       {
-                        "color": "yellow",
-                        "value": 35
+                        "color": "orange",
+                        "value": 30
                       },
                       {
                         "color": "red",
-                        "value": 45
+                        "value": 40
                       }
                     ]
                   },
@@ -393,7 +395,7 @@
               "fieldConfig": {
                 "defaults": {
                   "color": {
-                    "mode": "continuous-GrYlRd"
+                    "mode": "continuous-BlYlRd"
                   },
                   "custom": {
                     "axisBorderShow": false,
@@ -429,16 +431,22 @@
                       "mode": "off"
                     }
                   },
+                  "max": 45,
+                  "min": 15,
                   "thresholds": {
                     "mode": "absolute",
                     "steps": [
                       {
-                        "color": "green",
+                        "color": "blue",
                         "value": 0
                       },
                       {
+                        "color": "orange",
+                        "value": 30
+                      },
+                      {
                         "color": "red",
-                        "value": 80
+                        "value": 40
                       }
                     ]
                   },
