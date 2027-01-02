@@ -610,11 +610,11 @@ data:
           href: https://excaliself.ygnv.my.id
           description: Self-hosted collaborative whiteboard with accounts, folders, and search
           siteMonitor: http://excaliself:3000
-      - Vert:
-          icon: https://d4.alternativeto.net/W4hv2FsHlz2daaLzVcRN1WSwo0-zU5BI3C6MsOZdlBU/rs:fit:280:280:0/g:ce:0:0/exar:1/YWJzOi8vZGlzdC9pY29ucy92ZXJ0LXNoXzI0NTYwNS5wbmc.png
-          href: https://vert.ygnv.my.id
-          description: File conversion utility that uses WebAssembly to convert files on your device instead of a cloud
-          siteMonitor: http://vert.tools:80
+      - Transmute:
+          icon: mdi-file-swap
+          href: https://transmute.ygnv.my.id
+          description: Self-hosted file conversion and compression with Authentik SSO
+          siteMonitor: http://transmute.tools:3313
       - BentoPDF:
           icon: bentopdf.svg
           href: https://bentopdf.ygnv.my.id

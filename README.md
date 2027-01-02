@@ -153,7 +153,7 @@ Grouped under [`tools/`](tools/README.md):
 | Automation | Home Assistant, ESPHome, Hermes, Firecrawl |
 | Identity & Security | Authentik, Vaultwarden |
 | Storage | FileBrowser, Samba |
-| Editors | Outline, Excaliself, BentoPDF, Vert |
+| Editors | Outline, Excaliself, BentoPDF, Transmute |
 | Cluster & Network | Netbird, Semaphore, Syncthing, Speedtest |
 | Dev & Git | Gitea (with scheduled GitHub mirrors), IT-Tools |
 | Dashboard & Archiving | Homepage, Archive Team Warrior |

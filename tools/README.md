@@ -26,7 +26,7 @@ A collection of utility tools, development environments, automation platforms, a
 - **[Outline](editor/outline.yml)**: Collaborative knowledge base and wiki
 - **[Excaliself](editor/excaliself.yml)**: Self-hosted Excalidraw whiteboard with accounts, folders, and search
 - **[BentoPDF](editor/bentopdf.yml)**: Self-hosted PDF manipulation tools
-- **[Vert](editor/vert.yml)**: Clean and simple RSS feed reader
+- **[Transmute](editor/transmute.yml)**: Self-hosted file converter with Authentik OIDC
 
 ### 🌐 Cluster & Networking (`cluster/`, `network/`)
 - **[Semaphore](cluster/semaphore.yml)**: UI for running Ansible playbooks
@@ -61,3 +61,12 @@ kubectl create secret generic freellmapi-cred \
 Keep the same key with the persistent application data when backing up or
 restoring FreeLLMAPI, since provider keys stored by the app are encrypted with
 it.
+
+## Transmute SSO
+
+Transmute uses the Authentik OIDC application with issuer
+`https://auth.ygnv.my.id/application/o/transmute/` and callback
+`https://transmute.ygnv.my.id/api/oidc/callback`. Its client credentials and
+stable session signing key are stored in the sealed
+[`editor/transmute-cred.yml`](editor/transmute-cred.yml). With automatic user
+creation enabled, the first SSO user on a fresh data volume becomes the admin.
