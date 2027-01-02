@@ -5,7 +5,7 @@ namespace: cloudflare-operator-system
 resources:
   # Cloudflare Operator (latest stable)
   # - https://github.com/adyanth/cloudflare-operator/config/default?ref=v0.14.0
-  - https://github.com/adyanth/cloudflare-operator/releases/download/v0.14.0/cloudflare-operator.yaml
+  - https://github.com/adyanth/cloudflare-operator/releases/download/v0.14.1/cloudflare-operator.yaml
   # Local resources
   - cloudflare-cred.yml
   - cluster-tunnel-ygnv.yml
