@@ -65,6 +65,8 @@ metadata:
   labels:
     app: tempo
 spec:
+  strategy:
+    type: Recreate
   replicas: 1
   selector:
     matchLabels:
