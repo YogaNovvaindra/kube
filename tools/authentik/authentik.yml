@@ -30,8 +30,6 @@ spec:
       labels:
         app: authentik-server
     spec:
-      nodeSelector:
-        kubernetes.io/arch: amd64
       containers:
         - name: authentik-server
           image: reg.ygnv.my.id/ghcr/goauthentik/server:2026.11.1
@@ -92,8 +90,6 @@ spec:
       labels:
         app: authentik-worker
     spec:
-      nodeSelector:
-        kubernetes.io/arch: amd64
       containers:
         - name: authentik-worker
           image: reg.ygnv.my.id/ghcr/goauthentik/server:2026.11.1

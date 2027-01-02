@@ -5,6 +5,11 @@ metadata:
   namespace: tools
   labels:
     app: excalidraw
+  annotations:
+    keel.sh/policy: force
+    keel.sh/trigger: poll
+    keel.sh/match-tag: "true"
+    keel.sh/pollSchedule: "@every 6h"
 spec:
   replicas: 1
   revisionHistoryLimit: 3
@@ -18,11 +23,9 @@ spec:
       labels:
         app: excalidraw
     spec:
-      nodeSelector:
-        kubernetes.io/arch: amd64
       containers:
       - name: excalidraw
-        image: reg.ygnv.my.id/docker/excalidraw/excalidraw:latest@sha256:f7ee194addd607bf831d2af0f0a34463dd4225e426cf35199ef0b12a803398e9
+        image: reg.ygnv.my.id/docker/excalidraw/excalidraw:latest
         imagePullPolicy: IfNotPresent
         resources:
           requests:
