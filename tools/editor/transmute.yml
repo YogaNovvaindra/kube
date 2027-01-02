@@ -32,15 +32,6 @@ spec:
       securityContext:
         runAsUser: 1000
         runAsGroup: 1000
-      initContainers:
-        - name: prepare-data
-          image: reg.ygnv.my.id/docker/alpine:3.25.1
-          command: ["chown", "1000:1000", "/data"]
-          securityContext:
-            runAsUser: 0
-          volumeMounts:
-            - name: transmute-data
-              mountPath: /data
       containers:
         - name: transmute
           image: ghcr.io/transmute-app/transmute:v2.5.0
@@ -71,7 +62,7 @@ spec:
         - name: transmute-data
           hostPath:
             path: /mnt/cephfs/docker/tools/transmute
-            type: DirectoryOrCreate
+            type: Directory
 ---
 apiVersion: v1
 kind: Service
