@@ -50,6 +50,20 @@ spec:
               key: BETTER_AUTH_SECRET
         - name: BASE_URL
           value: "https://excaliself.ygnv.my.id"
+        - name: OIDC_ISSUER
+          value: "https://auth.ygnv.my.id/application/o/excaliself/"
+        - name: OIDC_CLIENT_ID
+          valueFrom:
+            secretKeyRef:
+              name: excaliself-cred
+              key: OIDC_CLIENT_ID
+        - name: OIDC_CLIENT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: excaliself-cred
+              key: OIDC_CLIENT_SECRET
+        - name: OIDC_NAME
+          value: "Authentik"
         ports:
         - containerPort: 3000
         readinessProbe:
