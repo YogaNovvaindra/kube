@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
       - name: excaliself
-        image: ghcr.io/maciekzygmunt/excaliself:0.25.0
+        image: ghcr.io/maciekzygmunt/excaliself:0.25.1
         imagePullPolicy: Always
         resources:
           requests:
