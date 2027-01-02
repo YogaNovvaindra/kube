@@ -49,12 +49,14 @@ spec:
             requests:
               memory: 32Mi
           readinessProbe:
+            timeoutSeconds: 10
             tcpSocket:
               port: 6379
             initialDelaySeconds: 10
-            periodSeconds: 10
+            periodSeconds: 30
             failureThreshold: 3
           livenessProbe:
+            timeoutSeconds: 10
             tcpSocket:
               port: 6379
             initialDelaySeconds: 30

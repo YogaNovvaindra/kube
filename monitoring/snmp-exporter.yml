@@ -691,8 +691,8 @@ spec:
               path: /metrics
               port: 9116
             initialDelaySeconds: 5
-            periodSeconds: 10
-            timeoutSeconds: 3
+            periodSeconds: 30
+            timeoutSeconds: 10
             failureThreshold: 3
           volumeMounts:
             - name: config-volume

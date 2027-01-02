@@ -37,8 +37,8 @@ spec:
             path: /misc/ping
             port: 80
           initialDelaySeconds: 5
-          periodSeconds: 10
-          timeoutSeconds: 3
+          periodSeconds: 30
+          timeoutSeconds: 10
           failureThreshold: 3
         volumeMounts:
         - name: pgadmin-data

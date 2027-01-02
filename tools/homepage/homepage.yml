@@ -59,8 +59,8 @@ spec:
               path: /api/healthcheck
               port: 3000
             initialDelaySeconds: 5
-            periodSeconds: 10
-            timeoutSeconds: 3
+            periodSeconds: 30
+            timeoutSeconds: 10
             failureThreshold: 3
           env:
             - name: HOMEPAGE_ALLOWED_HOSTS

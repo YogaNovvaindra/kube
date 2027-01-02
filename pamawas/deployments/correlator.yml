@@ -109,12 +109,14 @@ spec:
             - name: TZ
               value: "Asia/Jakarta"
           livenessProbe:
+            timeoutSeconds: 10
             httpGet:
               path: /healthz
               port: 8080
             initialDelaySeconds: 10
             periodSeconds: 60
           readinessProbe:
+            timeoutSeconds: 10
             httpGet:
               path: /ready
               port: 8080

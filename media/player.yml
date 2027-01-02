@@ -38,8 +38,8 @@ spec:
               path: /identity
               port: 32400
             initialDelaySeconds: 5
-            periodSeconds: 10
-            timeoutSeconds: 3
+            periodSeconds: 30
+            timeoutSeconds: 10
             failureThreshold: 3
           env:
             - name: PUID
@@ -162,8 +162,8 @@ spec:
               path: /health
               port: 8096
             initialDelaySeconds: 5
-            periodSeconds: 10
-            timeoutSeconds: 3
+            periodSeconds: 30
+            timeoutSeconds: 10
             failureThreshold: 3
           env:
             - name: TZ

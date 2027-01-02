@@ -144,8 +144,8 @@ spec:
               path: /-/ready
               port: 12345
             initialDelaySeconds: 5
-            periodSeconds: 10
-            timeoutSeconds: 3
+            periodSeconds: 30
+            timeoutSeconds: 10
             failureThreshold: 3
           resources:
             requests:

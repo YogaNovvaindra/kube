@@ -95,8 +95,8 @@ spec:
               path: /api/health
               port: 3000
             initialDelaySeconds: 10
-            periodSeconds: 10
-            timeoutSeconds: 3
+            periodSeconds: 30
+            timeoutSeconds: 10
             failureThreshold: 3
           volumeMounts:
             - name: grafana-datasources

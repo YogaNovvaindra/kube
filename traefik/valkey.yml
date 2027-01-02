@@ -26,10 +26,11 @@ spec:
         ports:
         - containerPort: 6379
         readinessProbe:
+          timeoutSeconds: 10
           tcpSocket:
             port: 6379
           initialDelaySeconds: 10
-          periodSeconds: 10
+          periodSeconds: 30
           failureThreshold: 3
         volumeMounts:
         - name: valkey-data

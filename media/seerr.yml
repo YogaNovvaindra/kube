@@ -32,8 +32,8 @@ spec:
               path: /api/v1/status
               port: 5055
             initialDelaySeconds: 5
-            periodSeconds: 10
-            timeoutSeconds: 3
+            periodSeconds: 30
+            timeoutSeconds: 10
             failureThreshold: 3
           env:
             - name: LOG_LEVEL

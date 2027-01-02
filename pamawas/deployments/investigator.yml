@@ -192,12 +192,14 @@ spec:
                   name: pamawas-config
                   key: OTEL_SAMPLE_RATIO
           livenessProbe:
+            timeoutSeconds: 10
             httpGet:
               path: /healthz
               port: 8080
             initialDelaySeconds: 15
             periodSeconds: 60
           readinessProbe:
+            timeoutSeconds: 10
             httpGet:
               path: /ready
               port: 8080

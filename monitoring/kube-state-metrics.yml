@@ -189,11 +189,12 @@ spec:
           requests:
             memory: 64Mi
         livenessProbe:
+          periodSeconds: 30
           httpGet:
             path: /livez
             port: http-metrics
           initialDelaySeconds: 5
-          timeoutSeconds: 5
+          timeoutSeconds: 10
         name: kube-state-metrics
         ports:
         - containerPort: 8080
@@ -201,11 +202,12 @@ spec:
         - containerPort: 8081
           name: telemetry
         readinessProbe:
+          periodSeconds: 30
           httpGet:
             path: /readyz
             port: telemetry
           initialDelaySeconds: 5
-          timeoutSeconds: 5
+          timeoutSeconds: 10
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:

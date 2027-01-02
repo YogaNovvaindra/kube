@@ -202,7 +202,7 @@ spec:
               port: http
             initialDelaySeconds: 10
             periodSeconds: 30
-            timeoutSeconds: 5
+            timeoutSeconds: 10
             failureThreshold: 3
           readinessProbe:
             httpGet:
@@ -210,7 +210,7 @@ spec:
               port: http
             initialDelaySeconds: 5
             periodSeconds: 30
-            timeoutSeconds: 3
+            timeoutSeconds: 10
             failureThreshold: 3
           resources:
             requests:
@@ -300,7 +300,7 @@ spec:
               port: http
             initialDelaySeconds: 10
             periodSeconds: 30
-            timeoutSeconds: 5
+            timeoutSeconds: 10
             failureThreshold: 3
           readinessProbe:
             httpGet:
@@ -308,7 +308,7 @@ spec:
               port: http
             initialDelaySeconds: 5
             periodSeconds: 30
-            timeoutSeconds: 3
+            timeoutSeconds: 10
             failureThreshold: 3
           resources:
             requests:

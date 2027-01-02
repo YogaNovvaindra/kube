@@ -43,8 +43,8 @@ spec:
               path: /
               port: 3000
             initialDelaySeconds: 5
-            periodSeconds: 10
-            timeoutSeconds: 3
+            periodSeconds: 30
+            timeoutSeconds: 10
             failureThreshold: 3
 ---
 # Service for openspeedtest
@@ -117,8 +117,8 @@ spec:
               path: /
               port: 5216
             initialDelaySeconds: 5
-            periodSeconds: 10
-            timeoutSeconds: 3
+            periodSeconds: 30
+            timeoutSeconds: 10
             failureThreshold: 3
           env:
             - name: TZ

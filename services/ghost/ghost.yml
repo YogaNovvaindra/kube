@@ -87,8 +87,8 @@ spec:
                 - name: X-Forwarded-Proto
                   value: https
             initialDelaySeconds: 5
-            periodSeconds: 10
-            timeoutSeconds: 3
+            periodSeconds: 30
+            timeoutSeconds: 10
             failureThreshold: 3
           env:
             - name: database__client
@@ -162,8 +162,8 @@ spec:
               path: /
               port: 8080
             initialDelaySeconds: 5
-            periodSeconds: 10
-            timeoutSeconds: 3
+            periodSeconds: 30
+            timeoutSeconds: 10
             failureThreshold: 3
           volumeMounts:
             - name: ghost-nginx-config
@@ -241,10 +241,11 @@ spec:
             - name: TZ
               value: "Asia/Jakarta"
           readinessProbe:
+            timeoutSeconds: 10
             exec:
               command: ["sh", "-c", "mysqladmin ping -u root -p${MYSQL_ROOT_PASSWORD} --protocol=socket"]
             initialDelaySeconds: 10
-            periodSeconds: 10
+            periodSeconds: 30
             failureThreshold: 3
           volumeMounts:
             - name: ghostdb-data
@@ -266,8 +267,8 @@ spec:
               path: /metrics
               port: 9104
             initialDelaySeconds: 5
-            periodSeconds: 10
-            timeoutSeconds: 3
+            periodSeconds: 30
+            timeoutSeconds: 10
             failureThreshold: 3
           env:
             - name: MYSQL_USER

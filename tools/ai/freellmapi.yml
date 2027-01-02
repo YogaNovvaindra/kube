@@ -58,10 +58,11 @@ spec:
           periodSeconds: 10
           failureThreshold: 30
         readinessProbe:
+          timeoutSeconds: 10
           httpGet:
             path: /api/ping
             port: http
-          periodSeconds: 10
+          periodSeconds: 30
         # livenessProbe:
         #   httpGet:
         #     path: /api/ping
