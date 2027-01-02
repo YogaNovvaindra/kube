@@ -1,0 +1,93 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: excaliself
+  namespace: tools
+  labels:
+    app: excaliself
+  annotations:
+    keel.sh/policy: force
+    keel.sh/trigger: poll
+    keel.sh/match-tag: "true"
+    keel.sh/pollSchedule: "@every 6h"
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: excaliself
+  strategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: excaliself
+    spec:
+      containers:
+      - name: excaliself
+        image: ghcr.io/maciekzygmunt/excaliself:0.25.0
+        imagePullPolicy: Always
+        resources:
+          requests:
+            memory: 512Mi
+        env:
+        - name: POSTGRES_USER
+          valueFrom:
+            secretKeyRef:
+              name: excaliself-cred
+              key: username
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: excaliself-cred
+              key: password
+        - name: DATABASE_URL
+          value: "postgresql://$(POSTGRES_USER):$(POSTGRES_PASSWORD)@postgres.db.svc.cluster.local:5432/excaliself?sslmode=disable"
+        - name: BETTER_AUTH_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: excaliself-cred
+              key: BETTER_AUTH_SECRET
+        - name: BASE_URL
+          value: "https://excaliself.ygnv.my.id"
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /api/health
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 30
+          timeoutSeconds: 10
+          failureThreshold: 3
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: excaliself
+  namespace: tools
+spec:
+  selector:
+    app: excaliself
+  ports:
+  - port: 3000
+    targetPort: 3000
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: excaliself
+  namespace: tools
+  labels:
+    app: excaliself
+spec:
+  entryPoints:
+  - http
+  - https
+  routes:
+  - match: Host(`excaliself.ygnv.my.id`)
+    kind: Rule
+    services:
+    - name: excaliself
+      port: 3000
+  tls: {}

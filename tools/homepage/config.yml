@@ -605,11 +605,11 @@ data:
           href: https://outline.ygnv.my.id
           description: Knowledge management and note-taking platform 
           siteMonitor: http://outline.tools:3000
-      - Excalidraw:
+      - Excaliself:
           icon: excalidraw.svg
-          href: http://excalidraw.ygnv.my.id
-          description: Collaborative whiteboard tool for sketching and drawing
-          siteMonitor: http://excalidraw:80
+          href: https://excaliself.ygnv.my.id
+          description: Self-hosted collaborative whiteboard with accounts, folders, and search
+          siteMonitor: http://excaliself:3000
       - Vert:
           icon: https://d4.alternativeto.net/W4hv2FsHlz2daaLzVcRN1WSwo0-zU5BI3C6MsOZdlBU/rs:fit:280:280:0/g:ce:0:0/exar:1/YWJzOi8vZGlzdC9pY29ucy92ZXJ0LXNoXzI0NTYwNS5wbmc.png
           href: https://vert.ygnv.my.id

@@ -24,7 +24,7 @@ A collection of utility tools, development environments, automation platforms, a
 
 ### 💻 Editors & Document Tools (`editor/`)
 - **[Outline](editor/outline.yml)**: Collaborative knowledge base and wiki
-- **[Excalidraw](editor/excalidraw.yml)**: Virtual collaborative whiteboard
+- **[Excaliself](editor/excaliself.yml)**: Self-hosted Excalidraw whiteboard with accounts, folders, and search
 - **[BentoPDF](editor/bentopdf.yml)**: Self-hosted PDF manipulation tools
 - **[Vert](editor/vert.yml)**: Clean and simple RSS feed reader
 
