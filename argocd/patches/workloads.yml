@@ -5,6 +5,16 @@ metadata:
 spec:
   template:
     spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: kubernetes.io/disk
+                    operator: NotIn
+                    values:
+                      - hdd
       containers:
         - name: argocd-applicationset-controller
           imagePullPolicy: IfNotPresent
@@ -19,6 +29,16 @@ metadata:
 spec:
   template:
     spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: kubernetes.io/disk
+                    operator: NotIn
+                    values:
+                      - hdd
       containers:
         - name: dex
           imagePullPolicy: IfNotPresent
@@ -33,6 +53,16 @@ metadata:
 spec:
   template:
     spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: kubernetes.io/disk
+                    operator: NotIn
+                    values:
+                      - hdd
       containers:
         - name: argocd-notifications-controller
           imagePullPolicy: IfNotPresent
@@ -47,6 +77,16 @@ metadata:
 spec:
   template:
     spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: kubernetes.io/disk
+                    operator: NotIn
+                    values:
+                      - hdd
       containers:
         - name: redis
           imagePullPolicy: IfNotPresent
@@ -61,6 +101,16 @@ metadata:
 spec:
   template:
     spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: kubernetes.io/disk
+                    operator: NotIn
+                    values:
+                      - hdd
       initContainers:
         - name: copyutil
           imagePullPolicy: IfNotPresent
@@ -78,6 +128,16 @@ metadata:
 spec:
   template:
     spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: kubernetes.io/disk
+                    operator: NotIn
+                    values:
+                      - hdd
       containers:
         - name: argocd-server
           imagePullPolicy: IfNotPresent
@@ -92,6 +152,16 @@ metadata:
 spec:
   template:
     spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: kubernetes.io/disk
+                    operator: NotIn
+                    values:
+                      - hdd
       containers:
         - name: argocd-application-controller
           imagePullPolicy: IfNotPresent
