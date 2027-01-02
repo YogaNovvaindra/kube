@@ -89,7 +89,7 @@ spec:
     - http
     - https
   routes:
-    - match: Host(`transmute.ygnv.my.id`) || Host(`vert.ygnv.my.id`)
+    - match: Host(`transmute.ygnv.my.id`)
       kind: Rule
       services:
         - name: transmute
