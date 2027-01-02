@@ -68,8 +68,15 @@ existingSecretSecretKey: "harbor-cred"
 
 # Core Component Configuration
 core:
-  nodeSelector:
-    kubernetes.io/arch: amd64
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: kubernetes.io/disk
+                operator: NotIn
+                values:
+                  - hdd
   # Core secret - needs harbor-cred secret with key 'secret'
   existingSecret: "harbor-cred"
   resources:
@@ -86,8 +93,15 @@ core:
 
 # Jobservice Component Configuration
 jobservice:
-  nodeSelector:
-    kubernetes.io/arch: amd64
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: kubernetes.io/disk
+                operator: NotIn
+                values:
+                  - hdd
   secret: "" # Will use existing secret
   existingSecret: "harbor-cred"
   existingSecretKey: "JOBSERVICE_SECRET"
@@ -97,8 +111,15 @@ jobservice:
 
 # Registry Component Configuration
 registry:
-  nodeSelector:
-    kubernetes.io/arch: amd64
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: kubernetes.io/disk
+                operator: NotIn
+                values:
+                  - hdd
   secret: "" # Will use existing secret
   existingSecret: "harbor-cred"
   existingSecretKey: "REGISTRY_HTTP_SECRET"
@@ -112,8 +133,15 @@ registry:
 
 # Trivy Scanner Configuration
 trivy:
-  nodeSelector:
-    kubernetes.io/arch: amd64
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: kubernetes.io/disk
+                operator: NotIn
+                values:
+                  - hdd
   enabled: true
   timeout: 10m
   resources:
@@ -122,16 +150,30 @@ trivy:
 
 # Exporter Configuration
 exporter:
-  nodeSelector:
-    kubernetes.io/arch: amd64
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: kubernetes.io/disk
+                operator: NotIn
+                values:
+                  - hdd
   resources:
     requests:
       memory: 32Mi
 
 # Portal Configuration
 portal:
-  nodeSelector:
-    kubernetes.io/arch: amd64
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: kubernetes.io/disk
+                operator: NotIn
+                values:
+                  - hdd
   resources:
     requests:
       memory: 32Mi
@@ -139,8 +181,15 @@ portal:
 
 # Nginx Configuration
 nginx:
-  nodeSelector:
-    kubernetes.io/arch: amd64
+  affinity:
+    nodeAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+        nodeSelectorTerms:
+          - matchExpressions:
+              - key: kubernetes.io/disk
+                operator: NotIn
+                values:
+                  - hdd
   resources:
     requests:
       memory: 32Mi
